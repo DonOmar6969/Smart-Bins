@@ -1,0 +1,28 @@
+<Window x:Class="SmartBins.Preparacion.Vistas.MapearColumnasVentana"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Seleccionar columnas del Excel" Width="650" Height="650"
+        MinWidth="550" MinHeight="550" WindowStartupLocation="CenterOwner"
+        Background="#111C2E" Foreground="White" FontFamily="Segoe UI">
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Selecciona las columnas" FontSize="24" FontWeight="SemiBold"/>
+            <TextBlock Text="Revisa las sugerencias y elige la columna para cada dato."
+                       Foreground="#CBD5E1" Margin="0,6,0,18" TextWrapping="Wrap"/>
+            <TextBlock Text="Hoja" Margin="0,0,0,4"/>
+            <ComboBox x:Name="CmbHoja" SelectionChanged="Hoja_SelectionChanged" Height="30"/>
+            <TextBlock Text="Fila de encabezados" Margin="0,12,0,4"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="TxtFila" Width="80" Height="30" Text="1" VerticalContentAlignment="Center"/>
+                <Button Content="Actualizar columnas" Margin="10,0,0,0" Padding="12,4" Click="Actualizar_Click"/>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Cancelar" IsCancel="True" Padding="16,7" Margin="0,0,10,0"/>
+            <Button Content="Continuar a vista previa" Padding="16,7" Click="Continuar_Click"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
+            <StackPanel x:Name="PanelCampos"/>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

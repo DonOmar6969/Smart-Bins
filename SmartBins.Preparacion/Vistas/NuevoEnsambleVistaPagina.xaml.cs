@@ -1,5 +1,6 @@
 ﻿using SmartBins.Datos;
 using SmartBins.Modelos;
+using SmartBins.Preparacion.Vistas;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
@@ -49,8 +50,7 @@ namespace SmartBins.Vistas
         private string rutaExcelSeleccionado = "";
         private static BorradorEnsamble borradorPendiente;
         private static readonly string rutaBorrador = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "SmartBins", "borrador-nuevo-ensamble.json");
+            AlmacenamientoLocal.Datos, "borrador-nuevo-ensamble.json");
 
         private sealed class BorradorEnsamble
         {
@@ -117,7 +117,7 @@ namespace SmartBins.Vistas
         {
             if (string.IsNullOrWhiteSpace(TxtNombreEnsamble.Text))
             {
-                global::SmartBins.Servicios.DialogoSmart.Mostrar("Primero ingresa el nombre del ensamble.");
+                global::SmartBins.Servicios.DialogoSmart.Mostrar("Primero ingresa el nombre del modelo.");
                 return;
             }
 
@@ -129,8 +129,7 @@ namespace SmartBins.Vistas
             {
                 try
                 {
-                    string escritorio = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-                    string carpetaDestino = Path.Combine(escritorio, "Smart_Bins_Imagenes", "Secuencia");
+                    string carpetaDestino = Path.Combine(SmartBins.Datos.AlmacenamientoLocal.Imagenes, "Secuencia");
                     Directory.CreateDirectory(carpetaDestino);
 
                     string extension = Path.GetExtension(dialog.FileName);
@@ -394,7 +393,7 @@ namespace SmartBins.Vistas
             if (borradorPendiente == null) return;
 
             MessageBoxResult recuperar = global::SmartBins.Servicios.DialogoSmart.Mostrar(
-                "Hay un avance de ensamble guardado.\n\n" +
+                "Hay un avance de modelo guardado.\n\n" +
                 "¿Deseas recuperarlo?\n\n" +
                 "Selecciona “No” para comenzar desde cero y eliminar el borrador.",
                 "Borrador disponible",
@@ -440,7 +439,7 @@ namespace SmartBins.Vistas
             }
 
             global::SmartBins.Servicios.DialogoSmart.Mostrar(
-                "Se recuperó el avance del ensamble.",
+                "Se recuperó el avance del modelo.",
                 "Borrador recuperado", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
@@ -528,7 +527,7 @@ namespace SmartBins.Vistas
 
             if (string.IsNullOrWhiteSpace(TxtNombreEnsamble.Text))
             {
-                MostrarSiguientePaso("Paso 1 de 7: escribe el nombre del ensamble.", TxtNombreEnsamble);
+                MostrarSiguientePaso("Paso 1 de 7: escribe el nombre del modelo.", TxtNombreEnsamble);
                 return;
             }
 
@@ -711,7 +710,7 @@ namespace SmartBins.Vistas
             {
                 ActualizarGuiaFlujo();
                 TxtNombreEnsamble.Focus();
-                global::SmartBins.Servicios.DialogoSmart.Mostrar("Ingresa el nombre del ensamble.");
+                global::SmartBins.Servicios.DialogoSmart.Mostrar("Ingresa el nombre del modelo.");
                 return;
             }
 
@@ -772,7 +771,7 @@ namespace SmartBins.Vistas
             {
                 GuardarBorrador();
                 global::SmartBins.Servicios.DialogoSmart.Mostrar(
-                    $"No se puede guardar el ensamble: {componentesNoActualizados.Count} componente(s) " +
+                    $"No se puede guardar el modelo: {componentesNoActualizados.Count} componente(s) " +
                     "necesitan foto o tiempo de ciclo." +
                     "\n\nEl avance se guardó como borrador. Se abrirá Inventario para actualizarlos.",
                     "Componentes desactualizados",
@@ -792,7 +791,7 @@ namespace SmartBins.Vistas
                 GridSecuencia.ScrollIntoView(pasosSinImagenProcedimiento.First());
                 ActualizarGuiaFlujo();
                 global::SmartBins.Servicios.DialogoSmart.Mostrar(
-                    "No se puede guardar el ensamble. Falta una imagen del procedimiento en los pasos: " +
+                    "No se puede guardar el modelo. Falta una imagen del procedimiento en los pasos: " +
                     string.Join(", ", pasosSinImagenProcedimiento.Select(s => s.OrdenSecuencia)) +
                     ".\n\nSelecciona cada paso y usa el botón “Agregar” de la sección Imágenes del paso.",
                     "Imágenes de procedimiento faltantes",
@@ -827,7 +826,7 @@ namespace SmartBins.Vistas
 
             if (TxtNombreEnsamble.IsEnabled && ensambleDatos.Existe(ensamble.Nombre))
             {
-                global::SmartBins.Servicios.DialogoSmart.Mostrar($"Ya existe un ensamble con el nombre '{ensamble.Nombre}'.");
+                global::SmartBins.Servicios.DialogoSmart.Mostrar($"Ya existe un modelo con el nombre '{ensamble.Nombre}'.");
                 return;
             }
 
@@ -858,7 +857,7 @@ namespace SmartBins.Vistas
                 secuenciaDatos.AgregarLista(lista);
                 global::SmartBins.Servicios.ControlEnsambleService.RegistrarGuardado(
                     ensamble.Nombre, TxtNombreEnsamble.IsEnabled);
-                global::SmartBins.Servicios.DialogoSmart.Mostrar("Ensamble guardado correctamente.");
+                global::SmartBins.Servicios.DialogoSmart.Mostrar("Modelo guardado correctamente.");
                 borradorPendiente = null;
                 imagenesCreadasEnSesion.Clear();
                 if (File.Exists(rutaBorrador))
@@ -876,7 +875,7 @@ namespace SmartBins.Vistas
             }
             catch (Exception ex)
             {
-                global::SmartBins.Servicios.DialogoSmart.Mostrar($"Error al guardar el ensamble: {ex.Message}");
+                global::SmartBins.Servicios.DialogoSmart.Mostrar($"Error al guardar el modelo: {ex.Message}");
             }
         }
 
@@ -885,7 +884,11 @@ namespace SmartBins.Vistas
         // ==========================================
         private void CargarTipos()
         {
-            var tipos = componentesDatos.ObtenerTipos();
+            var tipos = componentesDatos.ObtenerTipos()
+                .Where(t => !string.IsNullOrWhiteSpace(t))
+                .Select(t => t.Trim())
+                .Distinct()
+                .ToList();
             tipos.Insert(0, "Todos");
             CmbTipo.ItemsSource = tipos;
             CmbTipo.SelectedIndex = 0;
@@ -920,13 +923,15 @@ namespace SmartBins.Vistas
                 rutaExcelSeleccionado = dialog.FileName;
 
                 var servicio = new ExcelImportadorService();
-                var resultado = servicio.ImportarDesdeExcel(rutaExcelSeleccionado);
+                var ventanaMapeo = new MapearColumnasVentana(rutaExcelSeleccionado) { Owner = Window.GetWindow(this) };
+                if (ventanaMapeo.ShowDialog() != true || ventanaMapeo.Configuracion == null) return;
+                var resultado = servicio.ImportarDesdeExcel(rutaExcelSeleccionado, ventanaMapeo.Configuracion);
 
                 if (!resultado.Filas.Any())
                 {
                     string msg = resultado.Advertencias.Any()
                         ? string.Join("\n", resultado.Advertencias)
-                        : "No se encontraron filas de primer ensamble (L.1) en el archivo.";
+                        : "No se encontraron filas para importar en el archivo.";
                     global::SmartBins.Servicios.DialogoSmart.Mostrar(msg, "Sin datos", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }

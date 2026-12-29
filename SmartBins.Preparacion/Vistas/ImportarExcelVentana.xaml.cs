@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 
-namespace SmartBins.Vistas
+namespace SmartBins.Preparacion.Vistas
 {
     public partial class ImportarExcelVentana : Window
     {
@@ -19,7 +19,7 @@ namespace SmartBins.Vistas
             GridPreview.ItemsSource = _filas;
 
             TxtInfoHoja.Text = $"Hoja: \"{resultado.HojaUsada}\"  —  {_filas.Count} componentes detectados";
-            TxtInfo2.Text = $"Filas descartadas (subensambles / phantoms): {resultado.FilasDescartadas}  " +
+            TxtInfo2.Text = $"Filas descartadas (vacías o excluidas): {resultado.FilasDescartadas}  " +
                             $"  |  Tip: edita la columna \"Estación\" para asignar operadores antes de cargar.";
 
             if (resultado.Advertencias.Any())

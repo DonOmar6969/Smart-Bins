@@ -1,4 +1,5 @@
-﻿using System.Windows;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace SmartBins
 {
@@ -17,27 +18,38 @@ namespace SmartBins
         {
             Navegar(new Vistas.ProduccionSupervisorVistaPagina(), "Produccion");
         }
+
         private void Configuracion_Click(object sender, RoutedEventArgs e)
         {
             var ventana = new Vistas.ConfiguracionVistaPagina { Owner = this };
             ventana.ShowDialog();
         }
 
-        private void Navegar(System.Windows.Controls.Page pagina, string seccion)
+        private void Navegar(Page pagina, string seccion)
         {
             AreaContenido.Navigate(pagina);
-            foreach (System.Windows.Controls.Button boton in
-                     MenuExpandido.Children.OfType<System.Windows.Controls.Button>()
-                         .Concat(PieMenuExpandido.Child is System.Windows.Controls.Panel panelExpandido
-                             ? panelExpandido.Children.OfType<System.Windows.Controls.Button>()
-                             : Enumerable.Empty<System.Windows.Controls.Button>()))
+
+            IEnumerable<Button> botonesPie = PieMenuExpandido.Child is Panel panelPie
+                ? panelPie.Children.OfType<Button>()
+                : Enumerable.Empty<Button>();
+
+            foreach (Button boton in MenuExpandido.Children.OfType<Button>().Concat(botonesPie))
             {
                 bool activo = string.Equals(boton.Tag?.ToString(), seccion, StringComparison.Ordinal);
-                boton.Background = activo
-                    ? new System.Windows.Media.SolidColorBrush(
-                        System.Windows.Media.Color.FromRgb(0, 74, 148))
-                    : System.Windows.Media.Brushes.Transparent;
-                boton.FontWeight = activo ? FontWeights.Bold : FontWeights.Normal;
+                if (activo)
+                {
+                    // Los colores salen del tema (App.xaml), no de valores fijos.
+                    boton.SetResourceReference(BackgroundProperty, "MenuActivoBackgroundBrush");
+                    boton.SetResourceReference(ForegroundProperty, "MenuActivoForegroundBrush");
+                    boton.FontWeight = FontWeights.SemiBold;
+                }
+                else
+                {
+                    // ClearValue devuelve el control a su estilo, así el hover sigue funcionando.
+                    boton.ClearValue(BackgroundProperty);
+                    boton.ClearValue(ForegroundProperty);
+                    boton.ClearValue(FontWeightProperty);
+                }
             }
         }
 
@@ -52,7 +64,6 @@ namespace SmartBins
 
         private void AreaContenido_Navigated(object sender, System.Windows.Navigation.NavigationEventArgs e)
         {
-
         }
     }
 }

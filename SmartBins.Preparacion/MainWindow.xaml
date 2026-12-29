@@ -1,85 +1,156 @@
 <Window x:Class="SmartBins.Preparacion.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Preparación de estaciones" Height="820" Width="1280"
-        MinHeight="700" MinWidth="1050" WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BackgroundBrush}">
+        x:Name="VentanaPreparacion"
+        Title="Preparación de estaciones" Height="900" Width="1380"
+        MinHeight="720" MinWidth="1080" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        FontFamily="Segoe UI"
+        WindowState="Maximized">
+    <Window.Resources>
+        <Style x:Key="EyebrowText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+        </Style>
+        <Style x:Key="StatusChip" TargetType="Border">
+            <Setter Property="Background" Value="#16263B" />
+            <Setter Property="BorderBrush" Value="#2A405D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="12,7" />
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+        <Style x:Key="SlotCard" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Background" Value="#15233A" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+    </Window.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="252" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="78" />
+            <RowDefinition Height="86" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Column="0" Grid.RowSpan="2" Background="#0066CC">
-            <StackPanel Margin="14,24">
-                <Border Padding="10" Background="White" CornerRadius="8" Margin="0,0,0,24">
-                    <Image Source="Assets/Eaton-logo.png" Height="52" Stretch="Uniform" />
-                </Border>
-                <Button Content="Preparar estaciones" Margin="0,3" HorizontalContentAlignment="Left" Click="Preparacion_Click" />
-                <Button Content="Inventario" Margin="0,3" HorizontalContentAlignment="Left" Click="Inventario_Click" />
-                <Button Content="Ensambles" Margin="0,3" HorizontalContentAlignment="Left" Click="Ensambles_Click" />
-                <Button Content="Nuevo ensamble" Margin="0,3" HorizontalContentAlignment="Left" Click="NuevoEnsamble_Click" />
-            </StackPanel>
+        <!-- Persistent navigation -->
+        <Border Grid.Column="0" Grid.RowSpan="2" Background="#0C1525" BorderBrush="#24344D" BorderThickness="0,0,1,0">
+            <DockPanel Margin="16,20">
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Background="#101F34" BorderBrush="#263C59" BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,18,0,0">
+                        <StackPanel>
+                            <TextBlock Text="SMART BINS" Style="{StaticResource EyebrowText}" Foreground="#7DD3FC" />
+                            <TextBlock Text="Centro de preparado" Foreground="#D9E5F5" FontSize="12" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <StackPanel>
+                    <Border Padding="13,12" Background="#F8FAFC" CornerRadius="9" Margin="0,0,0,28">
+                        <Image Source="Assets/Eaton-logo.png" Height="38" Stretch="Uniform" />
+                    </Border>
+                    <TextBlock Text="OPERACIÓN" Style="{StaticResource EyebrowText}" Margin="12,0,0,7" />
+                    <Button Style="{StaticResource SideNavButton}" Click="Preparacion_Click">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="◉" Foreground="#38BDF8" FontSize="15" Width="27" /><TextBlock Text="Preparar estaciones" /></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SideNavButton}" Click="PreparacionesPendientes_Click">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="▤" Foreground="#38BDF8" FontSize="15" Width="27" /><TextBlock Text="Preparaciones pendientes" TextWrapping="Wrap" /></StackPanel>
+                    </Button>
+                    <TextBlock Text="ADMINISTRACIÓN" Style="{StaticResource EyebrowText}" Margin="12,24,0,7" />
+                    <Button Style="{StaticResource SideNavButton}" Click="Inventario_Click">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="□" Foreground="#94A3B8" FontSize="15" Width="27" /><TextBlock Text="Inventario" /></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SideNavButton}" Click="Ensambles_Click">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="◇" Foreground="#94A3B8" FontSize="15" Width="27" /><TextBlock Text="Modelos" /></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SideNavButton}" Click="DisenoEstacion_Click">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="▦" Foreground="#94A3B8" FontSize="15" Width="27" /><TextBlock Text="Diseño de estación" /></StackPanel>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
         </Border>
 
-        <Border Grid.Column="1" Grid.Row="0" Background="White" BorderBrush="#DDE3E9" BorderThickness="0,0,0,1">
-            <Grid Margin="28,0">
+        <!-- Top status bar -->
+        <Border Grid.Column="1" Grid.Row="0" Background="#0F192A" BorderBrush="#24344D" BorderThickness="0,0,0,1">
+            <Grid Margin="32,0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Image Source="Assets/Eaton-logo.png" Width="112" Stretch="Uniform" />
-                <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="PREPARACIÓN DE ESTACIONES" FontSize="20" FontWeight="Bold" Foreground="#1E2A35" />
-                    <TextBlock Text="Guía de carga para mobile workstation" Foreground="#65727E" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="PREPARACIÓN DE ESTACIONES" Foreground="{StaticResource TextPrimaryBrush}" FontSize="20" FontWeight="Bold" />
+                    <TextBlock Text="Asocia cada bin con su ubicación física, con trazabilidad en tiempo real." Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,0" />
                 </StackPanel>
-                <Border Grid.Column="2" Background="#E8F4EC" CornerRadius="16" Padding="14,7" VerticalAlignment="Center">
-                    <TextBlock Text="●  SISTEMA LISTO" Foreground="#267A46" FontWeight="SemiBold" />
-                </Border>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Style="{StaticResource StatusChip}">
+                        <TextBlock x:Name="TxtEstadoComunicacion" Text="●  COMUNICACIÓN SIN INICIAR" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" />
+                    </Border>
+                    <Button x:Name="BtnReintentarComunicacion" Margin="10,0,0,0" Padding="12,7"
+                            Content="REINTENTAR CONEXIÓN" Visibility="Collapsed" Click="ReintentarComunicacion_Click" />
+                    <Border Style="{StaticResource StatusChip}" Background="#123325" BorderBrush="#21673E" Margin="10,0,0,0">
+                        <TextBlock Text="●  MODO PREPARADO" Foreground="#86EFAC" FontSize="12" FontWeight="Bold" />
+                    </Border>
+                </StackPanel>
             </Grid>
         </Border>
 
-        <Grid x:Name="ContenidoPreparacion" Grid.Column="1" Grid.Row="1" Margin="28">
+        <Grid x:Name="ContenidoPreparacion" Grid.Column="1" Grid.Row="1" Margin="32,28">
+            <!-- First step: choose the model to prepare -->
             <Grid x:Name="PanelSeleccion">
-                <Border Background="White" CornerRadius="12" Padding="42" MaxWidth="760" VerticalAlignment="Center">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Border Style="{StaticResource Card}" Padding="44" MaxWidth="760" VerticalAlignment="Center" Effect="{StaticResource PanelShadow}">
                     <StackPanel>
-                        <TextBlock Text="Seleccione el ensamble" FontSize="30" FontWeight="Bold" Foreground="#1E2A35" />
-                        <TextBlock Margin="0,10,0,30" Text="El sistema preparará la distribución de componentes, bins y posiciones para cada estación."
-                                   FontSize="16" Foreground="#65727E" TextWrapping="Wrap" />
-                        <TextBlock Text="Modelo / ensamble" FontWeight="SemiBold" Margin="0,0,0,8" />
-                        <ComboBox x:Name="CmbEnsambles" Height="52" FontSize="17" DisplayMemberPath="Descripcion"
-                                  SelectionChanged="CmbEnsambles_SelectionChanged" />
-                        <Border x:Name="TarjetaResumen" Margin="0,22,0,0" Padding="18" Background="#F3F7FB" CornerRadius="8" Visibility="Collapsed">
-                            <TextBlock x:Name="TxtResumenEnsamble" FontSize="15" Foreground="#33404C" />
+                        <Border Background="#12324A" CornerRadius="14" Width="48" Height="48" HorizontalAlignment="Left" Margin="0,0,0,20">
+                            <TextBlock Text="01" Foreground="#7DD3FC" FontWeight="Bold" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <TextBlock x:Name="TxtError" Margin="0,16,0,0" Foreground="#B42318" TextWrapping="Wrap" />
-                        <Button x:Name="BtnComenzar" Margin="0,28,0,0" Height="54" Background="{StaticResource PrimaryBrush}"
-                                Foreground="White" Content="CREAR GUÍA DE PREPARACIÓN" IsEnabled="False" Click="BtnComenzar_Click" />
+                        <TextBlock Text="Inicia una preparación" FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock Margin="0,10,0,28" Text="Selecciona el modelo para elegir una estación virtual y planear la ubicación de sus bins."
+                                   FontSize="16" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="BUSCAR MODELO" Style="{StaticResource EyebrowText}" Margin="0,0,0,9" />
+                        <TextBox x:Name="TxtBuscarModelo" Height="44" FontSize="16" VerticalContentAlignment="Center"
+                                 ToolTip="Busca por nombre o número de parte" TextChanged="BuscarModelo_TextChanged" />
+                        <TextBlock x:Name="TxtResultadosModelos" Margin="0,10,0,6" Foreground="{StaticResource TextMutedBrush}" />
+                        <ListBox x:Name="ListaModelos" Height="170" FontSize="15" DisplayMemberPath="Descripcion"
+                                 Background="#0E1829" Foreground="{StaticResource TextPrimaryBrush}" BorderBrush="{StaticResource BorderBrush}"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto" SelectionChanged="ListaModelos_SelectionChanged" />
+                        <Border x:Name="TarjetaResumen" Margin="0,20,0,0" Padding="16" Background="#102B40" BorderBrush="#1F516E" BorderThickness="1" CornerRadius="8" Visibility="Collapsed">
+                            <TextBlock x:Name="TxtResumenEnsamble" FontSize="14" Foreground="#CBE8FF" />
+                        </Border>
+                        <TextBlock x:Name="TxtError" Margin="0,14,0,0" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" />
+                        <Button x:Name="BtnComenzar" Style="{StaticResource PrimaryButton}" Margin="0,28,0,0" Height="54"
+                                Content="INICIAR PREPARACIÓN VIRTUAL  →" IsEnabled="False" Click="BtnComenzar_Click" />
+                        <TextBlock Text="Selecciona un modelo para consultar sus estaciones configuradas." Foreground="#74849C" FontSize="12" HorizontalAlignment="Center" Margin="0,14,0,0" />
                     </StackPanel>
                 </Border>
+                </ScrollViewer>
             </Grid>
 
+            <!-- Active preparation workspace -->
             <Grid x:Name="PanelGuia" Visibility="Collapsed">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="260" />
-                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="258" />
+                    <ColumnDefinition Width="20" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <Border Background="#1D2B38" CornerRadius="10" Padding="20">
+                <Border Style="{StaticResource Card}" Background="#101B2D" Padding="18">
                     <DockPanel>
-                        <Button DockPanel.Dock="Bottom" Content="CAMBIAR ENSAMBLE" Margin="0,18,0,0"
-                                Background="#334657" Foreground="White" Click="BtnCambiar_Click" />
+                        <Button DockPanel.Dock="Bottom" Content="←  CAMBIAR MODELO" Margin="0,18,0,0"
+                                Click="BtnCambiar_Click" />
                         <StackPanel>
-                            <TextBlock Text="ENSAMBLE ACTIVO" Foreground="#91A3B4" FontSize="12" FontWeight="Bold" />
-                            <TextBlock x:Name="TxtEnsambleActivo" Margin="0,6,0,26" Foreground="White" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" />
-                            <TextBlock Text="ESTACIONES" Foreground="#91A3B4" FontSize="12" FontWeight="Bold" />
-                            <ListBox x:Name="ListaEstaciones" Margin="0,10,0,0" Background="Transparent" BorderThickness="0"
+                            <TextBlock Text="MODELO ACTIVO" Style="{StaticResource EyebrowText}" />
+                            <TextBlock x:Name="TxtEnsambleActivo" Margin="0,7,0,27" Foreground="{StaticResource TextPrimaryBrush}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock Text="ESTACIONES" Style="{StaticResource EyebrowText}" />
+                            <TextBlock Text="Selecciona una estación para cargar sus slots." Foreground="#71829B" FontSize="12" Margin="0,5,0,9" TextWrapping="Wrap" />
+                            <ListBox x:Name="ListaEstaciones" Background="Transparent" BorderThickness="0"
                                      SelectionChanged="ListaEstaciones_SelectionChanged" />
                         </StackPanel>
                     </DockPanel>
@@ -89,46 +160,159 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <TextBlock x:Name="TxtTituloEstacion" FontSize="30" FontWeight="Bold" Foreground="#1E2A35" />
-                    <Grid Grid.Row="1" Margin="0,12,0,20">
-                        <ProgressBar x:Name="BarraProgreso" Height="8" Maximum="100" Foreground="{StaticResource PrimaryBrush}" />
-                        <TextBlock x:Name="TxtProgreso" HorizontalAlignment="Right" Margin="0,13,0,0" Foreground="#65727E" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="ESTACIÓN EN CURSO" Style="{StaticResource EyebrowText}" />
+                            <TextBlock x:Name="TxtTituloEstacion" Margin="0,5,0,0" FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                            <TextBlock x:Name="TxtResumenSlots" Margin="0,5,0,0" Foreground="{StaticResource TextMutedBrush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <Border Background="#102B40" BorderBrush="#1F516E" BorderThickness="1" CornerRadius="8" Padding="10,7">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="DISPOSITIVO" Style="{StaticResource EyebrowText}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                    <TextBox x:Name="TxtDispositivo" Width="125" Padding="0" BorderThickness="0" Background="Transparent"
+                                             Foreground="#7DD3FC" FontWeight="SemiBold" VerticalContentAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                <TextBlock Text="SLOTS FÍSICOS" Style="{StaticResource EyebrowText}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                <TextBox x:Name="TxtCantidadSlots" Width="48" Height="28" Padding="7,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" />
+                                <Button Margin="7,0,0,0" Padding="10,5" Content="APLICAR" Click="AplicarConfiguracionEstacion_Click" />
+                            </StackPanel>
+                            <Button Content="VER MESA VIRTUAL" Margin="0,8,0,0" Click="VerMesaVirtual_Click"/>
+                        </StackPanel>
                     </Grid>
-                    <ListBox Grid.Row="2" x:Name="ListaComponentes" BorderThickness="0" Background="Transparent">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Border Background="White" CornerRadius="9" Padding="18" Margin="0,0,0,10" BorderBrush="#DDE3E9" BorderThickness="1">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="82" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <Border Width="62" Height="62" Background="#EAF2F9" CornerRadius="7">
-                                            <TextBlock Text="{Binding Posicion}" FontSize="21" FontWeight="Bold" Foreground="#005EB8"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                    <Border Grid.Row="1" Margin="0,18,0,0" Padding="16" Background="#101E32" BorderBrush="#263B58" BorderThickness="1" CornerRadius="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.35*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="BIN ACTUAL" Style="{StaticResource EyebrowText}" />
+                                <TextBlock x:Name="TxtBinPendiente" Margin="0,5,0,0" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="MATERIAL" Style="{StaticResource EyebrowText}" />
+                                <TextBlock x:Name="TxtPartePendiente" Margin="0,5,0,0" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="ESTADO DE PREPARACIÓN" Style="{StaticResource EyebrowText}" />
+                                <TextBlock x:Name="TxtEstadoPreparado" Margin="0,5,0,0" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="2" Margin="0,14,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtCodigoBin" Height="44" VerticalContentAlignment="Center" FontSize="16"
+                                 ToolTip="Escanee o escriba el código de barras del bin y presione Enter"
+                                 KeyDown="TxtCodigoBin_KeyDown" />
+                        <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Padding="20,0"
+                                Content="ESCANEAR BIN" Click="EscanearBin_Click" />
+                    </Grid>
+
+                    <Border x:Name="PanelSimulacion" Grid.Row="3" Background="#332914" BorderBrush="#796321" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14"
+                            Visibility="{Binding VisibilidadControlesSimulacion}">
+                        <DockPanel>
+                            <Button x:Name="BtnSimularDesconexion" DockPanel.Dock="Right" Margin="12,0,0,0" Content="SIMULAR DESCONEXIÓN"
+                                    Click="SimularDesconexion_Click" />
+                            <StackPanel>
+                                <TextBlock Text="SIMULACIÓN SIN HARDWARE" FontWeight="Bold" Foreground="#FCD34D" />
+                                <TextBlock Text="Después de escanear, usa “Simular conexión” en una tarjeta para inyectar el evento físico."
+                                           Foreground="#FDE68A" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="SLOTS FÍSICOS" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,9" />
+                            <ItemsControl x:Name="ListaSlots">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="205" Margin="0,0,12,12" Style="{StaticResource SlotCard}">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Titulo}" FontWeight="Bold" Foreground="#7DD3FC" />
+                                                <TextBlock Text="{Binding BinTexto}" Margin="0,9,0,0" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding ParteTexto}" Margin="0,3,0,0" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Estado}" Margin="0,8,0,0" FontWeight="Bold" Foreground="#86EFAC" />
+                                                <Button Margin="0,12,0,0" Padding="10,7" Content="SIMULAR CONEXIÓN" Tag="{Binding}" Click="SimularConexion_Click"
+                                                        Visibility="{Binding DataContext.VisibilidadControlesSimulacion, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                            </StackPanel>
                                         </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Titulo}" FontSize="18" FontWeight="Bold" Foreground="#1E2A35" />
-                                            <TextBlock Text="{Binding Detalle}" Margin="0,4,0,0" Foreground="#52616E" />
-                                            <TextBlock Text="{Binding CantidadTexto}" Margin="0,3,0,0" Foreground="#005EB8" FontWeight="SemiBold" />
-                                        </StackPanel>
-                                        <CheckBox Grid.Column="2" Content="CARGADO" Tag="{Binding}" VerticalAlignment="Center"
-                                                  FontWeight="Bold" Foreground="#267A46" Checked="Confirmacion_Changed" Unchecked="Confirmacion_Changed" />
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-                    <Button Grid.Row="3" x:Name="BtnFinalizar" HorizontalAlignment="Right" Margin="0,18,0,0"
-                            Background="#238636" Foreground="White" Content="FINALIZAR PREPARACIÓN" IsEnabled="False" Click="BtnFinalizar_Click" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Text="MATERIALES DE LA ESTACIÓN" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,8,0,9" />
+                            <ListBox x:Name="ListaComponentes" BorderThickness="0" Background="Transparent" SelectionChanged="ListaComponentes_SelectionChanged">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Card}" Padding="16" Margin="0,0,0,10" Background="#121F34">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="180" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Componente}" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                    <TextBlock Text="{Binding Detalle}" Margin="0,4,0,0" Foreground="{StaticResource TextMutedBrush}" />
+                                                    <TextBlock Text="{Binding CantidadTexto}" Margin="0,4,0,0" Foreground="#7DD3FC" FontWeight="SemiBold" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock Text="{Binding BinTexto}" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                    <TextBlock Text="{Binding UbicacionTexto}" Margin="0,3,0,0" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Estado}" Margin="0,5,0,0" FontWeight="Bold" Foreground="#86EFAC" />
+                                                </StackPanel>
+                                                <Button Grid.Column="2" Tag="{Binding}" Margin="12,0,0,0" Padding="14,9" Content="CONFIRMAR" Click="ConfirmarBin_Click" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Grid Grid.Row="5" Margin="0,14,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ProgressBar x:Name="BarraProgreso" Height="8" Maximum="100" Foreground="{StaticResource PrimaryBrush}" Background="#263750" />
+                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtProgreso" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" x:Name="BtnFinalizar" Background="#22C55E" BorderBrush="#22C55E" Foreground="#052E16"
+                                    Content="FINALIZAR PREPARACIÓN  ✓" IsEnabled="False" Click="BtnFinalizar_Click" />
+                        </Grid>
+                    </Grid>
                 </Grid>
             </Grid>
         </Grid>
         <Frame x:Name="AreaAdministracion" Grid.Column="1" Grid.RowSpan="2"
-               Visibility="Collapsed" NavigationUIVisibility="Hidden" Background="#F2F2F2" />
+               Visibility="Collapsed" NavigationUIVisibility="Hidden" Background="{StaticResource BackgroundBrush}" />
     </Grid>
 </Window>

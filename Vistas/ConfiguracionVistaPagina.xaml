@@ -4,65 +4,62 @@
         Title="Configuración de Smart Bins"
         Width="960" Height="650" MinWidth="640" MinHeight="480"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="13" Background="#F3F3F3">
+        FontFamily="Segoe UI" FontSize="13"
+        Background="{StaticResource PageBackgroundBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}">
+
     <Window.Resources>
-        <Style x:Key="ConfigTextBox" TargetType="TextBox">
-            <Setter Property="Height" Value="32"/>
-            <Setter Property="Padding" Value="8,4"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#AFAFAF"/>
-            <Setter Property="BorderThickness" Value="1"/>
+        <Style x:Key="ConfigTextBox" TargetType="TextBox" BasedOn="{StaticResource ProfessionalTextBoxStyle}">
+            <Setter Property="Height" Value="34"/>
         </Style>
-        <Style x:Key="ConfigButton" TargetType="Button">
-            <Setter Property="Height" Value="32"/>
-            <Setter Property="Padding" Value="14,3"/>
-            <Setter Property="Background" Value="#F7F7F7"/>
-            <Setter Property="BorderBrush" Value="#ADADAD"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Foreground" Value="#202020"/>
+
+        <Style x:Key="ConfigButton" TargetType="Button" BasedOn="{StaticResource ProfessionalSecondaryButtonStyle}">
+            <Setter Property="Height" Value="34"/>
         </Style>
-        <Style x:Key="ConfigPrimaryButton" TargetType="Button" BasedOn="{StaticResource ConfigButton}">
-            <Setter Property="Background" Value="#0067C0"/>
-            <Setter Property="BorderBrush" Value="#005A9E"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+
+        <Style x:Key="ConfigPrimaryButton" TargetType="Button" BasedOn="{StaticResource ProfessionalPrimaryButtonStyle}">
+            <Setter Property="Height" Value="34"/>
         </Style>
-        <Style x:Key="MenuConfigItem" TargetType="ListBoxItem">
-            <Setter Property="Height" Value="44"/>
+
+        <Style x:Key="MenuConfigItem" TargetType="ListBoxItem" BasedOn="{StaticResource ProfessionalListBoxItemStyle}">
+            <Setter Property="Height" Value="42"/>
             <Setter Property="Padding" Value="14,0"/>
-            <Setter Property="Margin" Value="6,2"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="10,2"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#E5F1FB"/>
-                    <Setter Property="Foreground" Value="#005A9E"/>
                     <Setter Property="FontWeight" Value="SemiBold"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
-        <Style x:Key="PanelConfig" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#D8D8D8"/>
-            <Setter Property="BorderThickness" Value="1"/>
+
+        <Style x:Key="PanelConfig" TargetType="Border" BasedOn="{StaticResource CardStyle}">
             <Setter Property="Padding" Value="26"/>
+        </Style>
+
+        <Style x:Key="TituloPanel" TargetType="TextBlock" BasedOn="{StaticResource SectionTitleStyle}">
+            <Setter Property="FontSize" Value="20"/>
+        </Style>
+
+        <Style x:Key="CampoConfig" TargetType="TextBlock" BasedOn="{StaticResource FieldLabelStyle}">
+            <Setter Property="FontSize" Value="13"/>
         </Style>
     </Window.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="58"/>
+            <RowDefinition Height="60"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="220"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <Border Grid.RowSpan="2" Background="#FAFAFA" BorderBrush="#D7D7D7" BorderThickness="0,0,1,0">
+        <!-- Navegación de secciones -->
+        <Border Grid.RowSpan="2"
+                Background="{StaticResource MenuBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -70,10 +67,11 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <StackPanel Margin="20,22,18,15">
-                    <TextBlock Text="Configuración" FontSize="22" FontWeight="SemiBold" Foreground="#202020"/>
-                    <TextBlock Text="Smart Bins" Margin="0,3,0,0" Foreground="#666666"/>
+                    <TextBlock Text="Configuración" FontSize="22" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock Text="Smart Bins" Margin="0,3,0,0" Foreground="{StaticResource TextMutedBrush}"/>
                 </StackPanel>
-                <Separator Grid.Row="1" Margin="12,0"/>
+                <Border Grid.Row="1" Height="1" Margin="12,0" Background="{StaticResource BorderBrush}"/>
                 <ListBox Grid.Row="2" x:Name="MenuSecciones" Margin="0,10,0,0"
                          BorderThickness="0" Background="Transparent"
                          ItemContainerStyle="{StaticResource MenuConfigItem}"
@@ -86,12 +84,14 @@
         </Border>
 
         <Grid Grid.Column="1" Margin="24">
+
+            <!-- General -->
             <Border x:Name="PanelGeneral" Style="{StaticResource PanelConfig}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <TextBlock Text="Valores predeterminados" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Text="Valores predeterminados" Style="{StaticResource TituloPanel}"/>
                         <TextBlock Text="Se aplican al crear ensambles y preparar corridas nuevas."
-                                   Margin="0,5,0,24" Foreground="#666666"/>
+                                   Margin="0,5,0,24" Style="{StaticResource PageSubtitleStyle}"/>
                         <Grid MaxWidth="620" HorizontalAlignment="Left">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="280"/>
@@ -99,28 +99,29 @@
                                 <ColumnDefinition Width="280"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Operadores / estaciones" FontWeight="SemiBold"/>
+                                <TextBlock Text="Operadores / estaciones" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtOperadores" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                                 <TextBlock Text="Valor inicial al crear un ensamble." Margin="0,6,0,0"
-                                           FontSize="12" Foreground="#777777"/>
+                                           Style="{StaticResource HintTextStyle}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Unidades de prueba" FontWeight="SemiBold"/>
+                                <TextBlock Text="Unidades de prueba" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtUnidadesPrueba" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                                 <TextBlock Text="Cantidad inicial en Producción." Margin="0,6,0,0"
-                                           FontSize="12" Foreground="#777777"/>
+                                           Style="{StaticResource HintTextStyle}"/>
                             </StackPanel>
                         </Grid>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
 
+            <!-- Tiempos -->
             <Border x:Name="PanelTiempos" Style="{StaticResource PanelConfig}" Visibility="Collapsed">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <TextBlock Text="Tiempos de componentes" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Text="Tiempos de componentes" Style="{StaticResource TituloPanel}"/>
                         <TextBlock Text="Administra los niveles disponibles en Inventario."
-                                   Margin="0,5,0,24" Foreground="#666666"/>
+                                   Margin="0,5,0,24" Style="{StaticResource PageSubtitleStyle}"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="230"/>
@@ -133,18 +134,20 @@
                                     Click="AgregarTiempo_Click" Style="{StaticResource ConfigButton}"/>
                         </Grid>
                         <TextBlock Text="Valores enteros de 1 a 30 segundos."
-                                   Margin="0,7,0,14" FontSize="12" Foreground="#777777"/>
+                                   Margin="0,7,0,14" Style="{StaticResource HintTextStyle}"/>
                         <ListBox x:Name="ListaNivelesTiempo" MinHeight="180" MaxHeight="330"
-                                 BorderBrush="#D0D0D0" BorderThickness="1" Padding="5">
+                                 Style="{StaticResource ProfessionalListBoxStyle}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Margin="7,4">
+                                    <Grid Margin="4,2">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{Binding StringFormat={}{0} segundos}" VerticalAlignment="Center"/>
-                                        <Button Grid.Column="1" Content="Quitar" Padding="12,3" Margin="12,0,0,0"
+                                        <Button Grid.Column="1" Content="Quitar" Margin="12,0,0,0"
+                                                Height="28" MinWidth="80" Padding="12,0"
+                                                Style="{StaticResource ProfessionalNeutralButtonStyle}"
                                                 Tag="{Binding}" Click="QuitarTiempo_Click"/>
                                     </Grid>
                                 </DataTemplate>
@@ -154,35 +157,36 @@
                 </ScrollViewer>
             </Border>
 
+            <!-- Balanceo -->
             <Border x:Name="PanelBalanceo" Style="{StaticResource PanelConfig}" Visibility="Collapsed">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <TextBlock Text="Balanceo y similitud de partes" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Text="Balanceo y similitud de partes" Style="{StaticResource TituloPanel}"/>
                         <TextBlock Text="Define cuándo distribuir partes repetidas y la sensibilidad para detectar números parecidos."
-                                   Margin="0,5,0,24" Foreground="#666666" TextWrapping="Wrap"/>
+                                   Margin="0,5,0,24" TextWrapping="Wrap" Style="{StaticResource PageSubtitleStyle}"/>
                         <UniformGrid Columns="2" MaxWidth="650" HorizontalAlignment="Left">
                             <StackPanel Margin="0,0,22,18">
-                                <TextBlock Text="Repeticiones mínimas para distribuir" FontWeight="SemiBold"/>
+                                <TextBlock Text="Repeticiones mínimas para distribuir" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtUmbralRepeticiones" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                             </StackPanel>
                             <StackPanel Margin="0,0,0,18">
-                                <TextBlock Text="Mezcla alta (%)" FontWeight="SemiBold"/>
+                                <TextBlock Text="Mezcla alta (%)" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtPorcentajeMezcla" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                             </StackPanel>
                             <StackPanel Margin="0,0,22,18">
-                                <TextBlock Text="Partes distintas mínimas" FontWeight="SemiBold"/>
+                                <TextBlock Text="Partes distintas mínimas" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtPartesDistintas" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                             </StackPanel>
                             <StackPanel Margin="0,0,0,18">
-                                <TextBlock Text="Caracteres finales exactos" FontWeight="SemiBold"/>
+                                <TextBlock Text="Caracteres finales exactos" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtSufijoExacto" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                             </StackPanel>
                             <StackPanel Margin="0,0,22,0">
-                                <TextBlock Text="Caracteres finales parecidos" FontWeight="SemiBold"/>
+                                <TextBlock Text="Caracteres finales parecidos" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtSufijoParecido" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="Diferencias permitidas" FontWeight="SemiBold"/>
+                                <TextBlock Text="Diferencias permitidas" Style="{StaticResource CampoConfig}"/>
                                 <TextBox x:Name="TxtDiferencias" Margin="0,7,0,0" Style="{StaticResource ConfigTextBox}"/>
                             </StackPanel>
                         </UniformGrid>
@@ -191,11 +195,13 @@
             </Border>
         </Grid>
 
-        <Border Grid.Row="1" Grid.Column="1" Background="#FAFAFA"
-                BorderBrush="#D7D7D7" BorderThickness="0,1,0,0">
+        <!-- Pie con estado y acciones -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Background="{StaticResource CardBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
             <Grid Margin="24,0">
                 <TextBlock x:Name="TxtEstado" VerticalAlignment="Center"
-                           Foreground="#1E7A34" FontWeight="SemiBold"/>
+                           Foreground="{StaticResource SuccessBrush}" FontWeight="SemiBold"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Content="Restablecer valores" Margin="0,0,10,0" MinWidth="145"
                             Click="Restablecer_Click" Style="{StaticResource ConfigButton}"/>

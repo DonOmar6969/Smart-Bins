@@ -7,24 +7,24 @@
       d:DesignHeight="700"
       d:DesignWidth="1200"
       Title="Inventario"
-      Background="#F4F6F8"
+      Background="#0B1220"
       FontFamily="Segoe UI"
       SnapsToDevicePixels="True">
 
     <Page.Resources>
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#0B67C2"/>
-        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#0959A9"/>
-        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#EAF3FC"/>
-        <SolidColorBrush x:Key="DangerBrush" Color="#C62828"/>
-        <SolidColorBrush x:Key="DangerHoverBrush" Color="#A92020"/>
-        <SolidColorBrush x:Key="NeutralBrush" Color="#667085"/>
-        <SolidColorBrush x:Key="NeutralHoverBrush" Color="#525D70"/>
-        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#F4F6F8"/>
-        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="SoftBackgroundBrush" Color="#F8FAFC"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#D9DEE7"/>
-        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1D2939"/>
-        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#667085"/>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#38BDF8"/>
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#7DD3FC"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#102B40"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#FB7185"/>
+        <SolidColorBrush x:Key="DangerHoverBrush" Color="#FDA4AF"/>
+        <SolidColorBrush x:Key="NeutralBrush" Color="#334A67"/>
+        <SolidColorBrush x:Key="NeutralHoverBrush" Color="#466384"/>
+        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#0B1220"/>
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#111C2E"/>
+        <SolidColorBrush x:Key="SoftBackgroundBrush" Color="#15233A"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#2B3A55"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#FFFFFF"/>
 
         <!-- ============================================================= -->
         <!-- PALETA DE COLORES                                              -->
@@ -34,7 +34,7 @@
                           BlurRadius="14"
                           ShadowDepth="2"
                           Direction="270"
-                          Opacity="0.12"/>
+                          Opacity="0.32" Color="#020617"/>
 
         <!-- ============================================================= -->
         <!-- CONTENEDORES                                                   -->
@@ -42,7 +42,7 @@
 
         <Style x:Key="CardStyle" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}"/>
-            <Setter Property="BorderBrush" Value="#E7EAF0"/>
+            <Setter Property="BorderBrush" Value="#2B3A55"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="20"/>
@@ -51,7 +51,7 @@
 
         <Style x:Key="SectionPanelStyle" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource SoftBackgroundBrush}"/>
-            <Setter Property="BorderBrush" Value="#E4E7EC"/>
+            <Setter Property="BorderBrush" Value="#2B3A55"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="16"/>
@@ -94,7 +94,7 @@
             <Setter Property="Padding" Value="10,0"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="#0E1829"/>
             <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -121,8 +121,8 @@
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="InputBorder"
                                         Property="Background"
-                                        Value="#F2F4F7"/>
-                                <Setter Property="Foreground" Value="#98A2B3"/>
+                                         Value="#162235"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -136,7 +136,7 @@
             <Setter Property="Padding" Value="8,0"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="#0E1829"/>
             <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -150,7 +150,7 @@
             <Setter Property="MinWidth" Value="92"/>
             <Setter Property="Height" Value="36"/>
             <Setter Property="Padding" Value="14,0"/>
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="#062033"/>
             <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -230,6 +230,7 @@
                TargetType="Button"
                BasedOn="{StaticResource BaseButtonStyle}">
             <Setter Property="Background" Value="{StaticResource NeutralBrush}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -261,14 +262,14 @@
         <Style x:Key="SecondaryButtonStyle"
                TargetType="Button"
                BasedOn="{StaticResource BaseButtonStyle}">
-            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="ButtonBorder"
                                 Background="{TemplateBinding Background}"
-                                BorderBrush="#CFE2F6"
+                                 BorderBrush="#2B5D83"
                                 BorderThickness="1"
                                 CornerRadius="7"
                                 Padding="{TemplateBinding Padding}">
@@ -279,7 +280,7 @@
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="ButtonBorder"
                                         Property="Background"
-                                        Value="#DCEBFA"/>
+                                         Value="#18364F"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.78"/>
@@ -300,11 +301,11 @@
         <Style x:Key="DataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
             <Setter Property="Height" Value="40"/>
             <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="Background" Value="#F2F4F7"/>
-            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="Background" Value="#1A2A43"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="BorderBrush" Value="#E4E7EC"/>
+            <Setter Property="BorderBrush" Value="#30425F"/>
             <Setter Property="BorderThickness" Value="0,0,0,1"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -319,19 +320,19 @@
 
         <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
             <Setter Property="MinHeight" Value="40"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#EEF0F3"/>
+            <Setter Property="Background" Value="#111C2E"/>
+            <Setter Property="BorderBrush" Value="#24344D"/>
             <Setter Property="BorderThickness" Value="0,0,0,1"/>
             <Style.Triggers>
                 <Trigger Property="AlternationIndex" Value="1">
-                    <Setter Property="Background" Value="#FAFBFC"/>
+                    <Setter Property="Background" Value="#142139"/>
                 </Trigger>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#F3F7F4"/>
+                    <Setter Property="Background" Value="#1D304B"/>
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#E4EFE8"/>
-                    <Setter Property="BorderBrush" Value="#8CAF98"/>
+                    <Setter Property="Background" Value="#21496D"/>
+                    <Setter Property="BorderBrush" Value="#38BDF8"/>
                     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
                 </Trigger>
             </Style.Triggers>
@@ -349,8 +350,8 @@
             <Setter Property="SelectionUnit" Value="FullRow"/>
             <Setter Property="GridLinesVisibility" Value="None"/>
             <Setter Property="AlternationCount" Value="2"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#E4E7EC"/>
+            <Setter Property="Background" Value="#111C2E"/>
+            <Setter Property="BorderBrush" Value="#2B3A55"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
@@ -373,13 +374,13 @@
                      ToolTip="{Binding Estatus}">
                 <Ellipse.Style>
                     <Style TargetType="Ellipse">
-                        <Setter Property="Fill" Value="#98A2B3"/>
+                         <Setter Property="Fill" Value="#71829B"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding Estatus}" Value="Actualizado">
-                                <Setter Property="Fill" Value="#2E7D32"/>
+                                <Setter Property="Fill" Value="#4ADE80"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Estatus}" Value="Desactualizado">
-                                <Setter Property="Fill" Value="#C62828"/>
+                                <Setter Property="Fill" Value="#FB7185"/>
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -410,27 +411,21 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <!-- Selector de inventario y herramientas -->
+                            <!-- Navegación y herramientas en la misma línea de pestañas -->
                             <Grid Grid.Row="0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="24"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-
-                                <Border Grid.Column="0"
-                                        HorizontalAlignment="Left"
-                                        Padding="5"
-                                        Background="#E8EDF3"
-                                        BorderBrush="#D7DEE8"
-                                        BorderThickness="1"
-                                        CornerRadius="13">
+                                <Border Grid.Column="0" HorizontalAlignment="Left" Padding="5"
+                                        Background="#111C2E" BorderBrush="#2B3A55"
+                                        BorderThickness="1" CornerRadius="13">
                                     <TabPanel x:Name="HeaderPanel"
                                               IsItemsHost="True"
                                               KeyboardNavigation.TabIndex="1"
                                               Panel.ZIndex="1"/>
                                 </Border>
-
                                 <ContentPresenter Grid.Column="2"
                                                   Content="{TemplateBinding Tag}"
                                                   HorizontalAlignment="Stretch"
@@ -451,11 +446,11 @@
         </Style>
 
         <Style x:Key="InventoryTabItemStyle" TargetType="TabItem">
-            <Setter Property="MinWidth" Value="215"/>
+            <Setter Property="MinWidth" Value="205"/>
             <Setter Property="MinHeight" Value="58"/>
             <Setter Property="Margin" Value="0,0,4,0"/>
             <Setter Property="Padding" Value="18,9"/>
-            <Setter Property="Foreground" Value="#475467"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -482,22 +477,21 @@
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="TabBorder"
                                         Property="Background"
-                                        Value="#F5F8FB"/>
+                                         Value="#1C2D46"/>
                                 <Setter TargetName="TabBorder"
                                         Property="BorderBrush"
-                                        Value="#D5DDE7"/>
-                                <Setter Property="Foreground"
-                                        Value="{StaticResource TextPrimaryBrush}"/>
+                                         Value="#3A5475"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
                             </Trigger>
 
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="TabBorder"
                                         Property="Background"
-                                        Value="{StaticResource PrimaryBrush}"/>
+                                        Value="#21496D"/>
                                 <Setter TargetName="TabBorder"
                                         Property="BorderBrush"
                                         Value="{StaticResource PrimaryBrush}"/>
-                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
                                 <Setter Property="Panel.ZIndex" Value="2"/>
                             </Trigger>
 
@@ -520,7 +514,7 @@
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="20"/>
+            <RowDefinition Height="16"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -531,15 +525,6 @@
             <TextBlock Text="Administra la información de bins y componentes del sistema."
                        Margin="0,4,0,0"
                        Style="{StaticResource PageSubtitleStyle}"/>
-            <Border x:Name="PanelGuiaActualizacion"
-                    Visibility="Collapsed"
-                    Margin="0,12,0,0" Padding="12,9"
-                    Background="#FFF4E5" BorderBrush="#F79009"
-                    BorderThickness="1" CornerRadius="8">
-                <TextBlock x:Name="TxtGuiaActualizacion"
-                           Foreground="#93370D" FontWeight="SemiBold"
-                           TextWrapping="Wrap"/>
-            </Border>
         </StackPanel>
 
         <!-- Pestañas -->
@@ -548,81 +533,65 @@
                     Style="{StaticResource InventoryTabControlStyle}">
             <TabControl.Tag>
                 <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220"/>
-                        <ColumnDefinition Width="12"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="8"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="Buscar en inventario"
-                                   Margin="0,0,0,4"
-                                   Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox x:Name="TxtBusquedaGlobal"
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Busqueda avanzada "
+                                   Foreground="#FFFFFF" FontSize="12" FontWeight="SemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="2" x:Name="TxtBusquedaGlobal"
                                  Style="{StaticResource InputTextBoxStyle}"
                                  ToolTip="Busca por código, descripción, tipo o número de parte"
                                  TextChanged="TxtBusquedaGlobal_TextChanged"/>
-                    </StackPanel>
-
-                    <StackPanel Grid.Column="2"
-                                Orientation="Horizontal"
-                                VerticalAlignment="Bottom">
-                        <Border Padding="9,8"
-                        Background="White"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="7">
-                            <TextBlock>
-                                <Run Text="Bins "/>
-                                <Run x:Name="TxtTotalBins"
-                                     Text="0"
-                                     FontWeight="SemiBold"
-                                     Foreground="{StaticResource PrimaryBrush}"/>
-                            </TextBlock>
-                        </Border>
-
-                        <Border Margin="6,0,0,0"
-                                Padding="9,8"
-                                Background="White"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="7">
-                            <TextBlock>
-                                <Run Text="Componentes "/>
-                                <Run x:Name="TxtTotalComponentes"
-                                     Text="0"
-                                     FontWeight="SemiBold"
-                                     Foreground="{StaticResource PrimaryBrush}"/>
-                            </TextBlock>
-                        </Border>
-
-                        <Border Margin="6,0,0,0"
-                                Padding="9,8"
-                                Background="#FDECEC"
-                                BorderBrush="#F4C7C7"
-                                BorderThickness="1"
-                                CornerRadius="7">
-                            <TextBlock>
-                                <Run Text="Pendientes "/>
-                                <Run x:Name="TxtComponentesPendientes"
-                                     Text="0"
-                                     FontWeight="SemiBold"
-                                     Foreground="{StaticResource DangerBrush}"/>
-                            </TextBlock>
-                        </Border>
-                    </StackPanel>
-
-                    <Button Grid.Column="4"
-                            Content="Actualizar"
-                            MinWidth="96"
-                            VerticalAlignment="Bottom"
-                            Style="{StaticResource SecondaryButtonStyle}"
-                            Click="ActualizarResumen_Click"/>
+                        <StackPanel Grid.Column="4" Orientation="Horizontal"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Border Padding="9,8" Background="#15233A"
+                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="7">
+                                <TextBlock Foreground="{StaticResource TextPrimaryBrush}">
+                                    <Run Text="Bins "/>
+                                    <Run x:Name="TxtTotalBins" Text="0" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Margin="6,0,0,0" Padding="9,8" Background="#15233A"
+                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="7">
+                                <TextBlock Foreground="{StaticResource TextPrimaryBrush}">
+                                    <Run Text="Componentes "/>
+                                    <Run x:Name="TxtTotalComponentes" Text="0" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Margin="6,0,0,0" Padding="9,8" Background="#3A1C2A"
+                                    BorderBrush="#7F3146" BorderThickness="1" CornerRadius="7">
+                                <TextBlock Foreground="{StaticResource TextPrimaryBrush}">
+                                    <Run Text="Pendientes "/>
+                                    <Run x:Name="TxtComponentesPendientes" Text="0" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                        <Button Grid.Column="6" Content="Actualizar" MinWidth="96"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="ActualizarResumen_Click"/>
+                    </Grid>
+                    <Border x:Name="PanelGuiaActualizacion" Grid.Row="1"
+                            Visibility="Collapsed" Margin="0,8,0,0" Padding="12,9"
+                            Background="#332914" BorderBrush="#796321"
+                            BorderThickness="1" CornerRadius="8">
+                        <TextBlock x:Name="TxtGuiaActualizacion"
+                                   Foreground="#FFFFFF" FontWeight="SemiBold"
+                                   TextWrapping="Wrap"/>
+                    </Border>
                 </Grid>
             </TabControl.Tag>
-
             <!-- ========================================================= -->
             <!-- BINS                                                      -->
             <!-- ========================================================= -->
@@ -839,14 +808,14 @@
                                         <Border Height="36"
                                                 Padding="10,0"
                                                 Background="{StaticResource PrimaryLightBrush}"
-                                                BorderBrush="#CFE2F6"
+                                                 BorderBrush="#1F516E"
                                                 BorderThickness="1"
                                                 CornerRadius="7">
                                             <TextBlock x:Name="TxtTiempoCicloSeleccionado"
                                                        Text="— seg"
                                                        VerticalAlignment="Center"
                                                        HorizontalAlignment="Center"
-                                                       Foreground="{StaticResource PrimaryBrush}"
+                                                        Foreground="#FFFFFF"
                                                        FontSize="13"
                                                        FontWeight="SemiBold"/>
                                         </Border>
@@ -935,7 +904,7 @@
                             <!-- Vista previa de fotografía -->
                             <Border Grid.Column="2"
                                     Background="{StaticResource SoftBackgroundBrush}"
-                                    BorderBrush="#E4E7EC"
+                                     BorderBrush="#2B3A55"
                                     BorderThickness="1"
                                     CornerRadius="10"
                                     Padding="16">
@@ -955,8 +924,8 @@
 
                                     <Border Grid.Row="2"
                                             MinHeight="250"
-                                            Background="White"
-                                            BorderBrush="#E4E7EC"
+                                             Background="#0E1829"
+                                             BorderBrush="#2B3A55"
                                             BorderThickness="1"
                                             CornerRadius="8"
                                             Padding="10">
@@ -970,7 +939,7 @@
                                                x:Name="TxtSinImagen"
                                                Text="Sin imagen seleccionada"
                                                HorizontalAlignment="Center"
-                                               Foreground="#98A2B3"
+                                               Foreground="#FFFFFF"
                                                FontSize="13"/>
                                 </Grid>
                             </Border>

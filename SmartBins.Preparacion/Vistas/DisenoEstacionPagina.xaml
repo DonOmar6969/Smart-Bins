@@ -1,0 +1,65 @@
+<Page x:Class="SmartBins.Preparacion.Vistas.DisenoEstacionPagina"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:SmartBins.Preparacion.Vistas"
+      Background="#0B1220" Title="Diseño de estación">
+    <Grid Margin="24">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel LastChildFill="True">
+            <Button x:Name="BtnAcciones" DockPanel.Dock="Right" Padding="0"
+                    Width="44" Height="38" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    ToolTip="Opciones de diseño" Click="AbrirAcciones_Click">
+                <Button.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Nuevo diseño" Click="Nueva_Click"/>
+                        <MenuItem Header="Abrir diseño..." Click="Abrir_Click"/>
+                        <Separator/>
+                        <MenuItem Header="Guardar" Click="Guardar_Click"/>
+                        <MenuItem Header="Guardar copia" Click="GuardarCopia_Click"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Ellipse Width="4" Height="4" Fill="White" Margin="0,1"/>
+                    <Ellipse Width="4" Height="4" Fill="White" Margin="0,1"/>
+                    <Ellipse Width="4" Height="4" Fill="White" Margin="0,1"/>
+                </StackPanel>
+            </Button>
+            <StackPanel>
+                <TextBlock Text="Diseño de estación" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Agrega y arrastra los slots para representar su ubicación física."
+                           Margin="0,5,0,0" Foreground="#CBD5E1" TextWrapping="Wrap"/>
+            </StackPanel>
+        </DockPanel>
+        <StackPanel Grid.Row="1" Margin="0,18,0,14">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="Línea" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="TxtLinea" Width="270" Height="32" VerticalContentAlignment="Center" TextChanged="Nombre_TextChanged" Margin="0,0,18,0"/>
+                <TextBlock Text="Estación" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <Grid Width="100" Height="36" Margin="0,0,18,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="28"/></Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtEstacion" Text="1" VerticalContentAlignment="Center" TextChanged="Nombre_TextChanged"/>
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <Button Content="▲" Padding="0" FontSize="9" ToolTip="Aumentar estación" Click="IncrementarEstacion_Click"/>
+                        <Button Grid.Row="1" Content="▼" Padding="0" FontSize="9" ToolTip="Disminuir estación" Click="DecrementarEstacion_Click"/>
+                    </Grid>
+                </Grid>
+                <TextBlock Text="Distribución" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock x:Name="TxtDistribucion" Text="—" Width="100" Foreground="#7DD3FC" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </WrapPanel>
+            <WrapPanel Margin="0,12,0,0" VerticalAlignment="Center">
+                <CheckBox x:Name="ChkAncho" Content="Bin ancho" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,6"/>
+                <Button Content="Agregar slot" Click="Agregar_Click" Margin="0,0,8,6" Padding="12,6"/>
+                <Button Content="Quitar seleccionado" Click="Quitar_Click" Margin="0,0,0,6" Padding="12,6"/>
+            </WrapPanel>
+        </StackPanel>
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock x:Name="TxtEstado" Foreground="#7DD3FC" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                <local:MesaEstacionControl x:Name="VistaMesa" HorizontalAlignment="Left"/>
+                <TextBlock Text="El número debe coincidir con el slot físico configurado. El monitor es una referencia visual."
+                           Foreground="#94A3B8" Margin="0,10,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

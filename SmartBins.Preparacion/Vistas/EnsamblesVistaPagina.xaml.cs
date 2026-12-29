@@ -52,8 +52,8 @@ namespace SmartBins.Vistas
             }
             else
             {
-                TxtNombreEnsamble.Text = "Detalle del ensamble";
-                TxtTiempoTotal.Text = "Selecciona un ensamble para consultar sus datos.";
+                TxtNombreEnsamble.Text = "Detalle del modelo";
+                TxtTiempoTotal.Text = "Selecciona un modelo para consultar sus datos.";
                 GridSecuencia.ItemsSource = null;
                 PanelSinSeleccion.Visibility = Visibility.Visible;
             }
@@ -63,12 +63,12 @@ namespace SmartBins.Vistas
         {
             if (ensambleSeleccionado == null)
             {
-                Servicios.DialogoSmart.Mostrar("Selecciona un ensamble de la lista primero.");
+                Servicios.DialogoSmart.Mostrar("Selecciona un modelo de la lista primero.");
                 return;
             }
 
             MessageBoxResult resultado = Servicios.DialogoSmart.Mostrar(
-                $"¿Eliminar el ensamble {ensambleSeleccionado.Nombre} y toda su secuencia?",
+                $"¿Eliminar el modelo {ensambleSeleccionado.Nombre} y toda su secuencia?",
                 "Confirmar", MessageBoxButton.YesNo);
 
             if (resultado == MessageBoxResult.Yes)
@@ -80,13 +80,13 @@ namespace SmartBins.Vistas
                 int imagenesEliminadas =
                     ImagenesArchivosService.EliminarImagenesDeSecuencia(pasosEliminados);
                 GridSecuencia.ItemsSource = null;
-                TxtNombreEnsamble.Text = "Detalle del ensamble";
-                TxtTiempoTotal.Text = "Selecciona un ensamble para consultar sus datos.";
+                TxtNombreEnsamble.Text = "Detalle del modelo";
+                TxtTiempoTotal.Text = "Selecciona un modelo para consultar sus datos.";
                 PanelSinSeleccion.Visibility = Visibility.Visible;
                 ensambleSeleccionado = null;
                 CargarEnsambles();
                 Servicios.DialogoSmart.Mostrar(
-                    $"Ensamble eliminado correctamente. Se eliminaron " +
+                    $"Modelo eliminado correctamente. Se eliminaron " +
                     $"{imagenesEliminadas} imagen(es) asociadas.");
             }
         }
@@ -95,12 +95,33 @@ namespace SmartBins.Vistas
         {
             if (ensambleSeleccionado == null)
             {
-                Servicios.DialogoSmart.Mostrar("Selecciona un ensamble de la lista primero.");
+                Servicios.DialogoSmart.Mostrar("Selecciona un modelo de la lista primero.");
                 return;
             }
 
             var secuencia = secuenciaDatos.ObtenerPorEnsamble(ensambleSeleccionado.Nombre);
             NavigationService.Navigate(new NuevoEnsambleVistaPagina(ensambleSeleccionado, secuencia));
+        }
+
+        private void CrearModelo_Click(object sender, RoutedEventArgs e)
+        {
+            var ventana = new Window
+            {
+                Title = "Nuevo modelo",
+                Owner = Window.GetWindow(this),
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Width = 1280,
+                Height = 850,
+                MinWidth = 900,
+                MinHeight = 650,
+                Content = new Frame
+                {
+                    NavigationUIVisibility = System.Windows.Navigation.NavigationUIVisibility.Hidden,
+                    Content = new NuevoEnsambleVistaPagina()
+                }
+            };
+            ventana.ShowDialog();
+            CargarEnsambles();
         }
     }
 }

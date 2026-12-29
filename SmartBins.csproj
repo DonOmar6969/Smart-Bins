@@ -14,20 +14,25 @@
 
   <ItemGroup>
     <Compile Remove="tmp\**\*.cs" />
+    <Compile Remove="tools\**\*.cs" />
     <Compile Remove="Datos\**\*.cs" />
     <Compile Remove="Modelos\**\*.cs" />
     <Compile Remove="Servicios\**\*.cs" />
     <Compile Remove="SmartBins.Preparacion\**\*.cs" />
     <Compile Remove="SmartBins.Core\**\*.cs" />
+    <Compile Remove="SmartBins.Core.Tests\**\*.cs" />
     <EmbeddedResource Remove="tmp\**\*" />
     <EmbeddedResource Remove="Datos\**\*" />
     <EmbeddedResource Remove="Modelos\**\*" />
     <EmbeddedResource Remove="Servicios\**\*" />
     <EmbeddedResource Remove="SmartBins.Preparacion\**\*" />
+    <EmbeddedResource Remove="SmartBins.Core.Tests\**\*" />
     <Page Remove="tmp\**\*.xaml" />
     <Page Remove="SmartBins.Preparacion\**\*.xaml" />
+    <Page Remove="SmartBins.Core.Tests\**\*.xaml" />
     <None Remove="SmartBins.Preparacion\**\*" />
     <None Remove="SmartBins.Core\**\*" />
+    <None Remove="SmartBins.Core.Tests\**\*" />
   </ItemGroup>
 
   <ItemGroup>
@@ -39,6 +44,8 @@
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
     <PackageReference Include="PDFsharp-MigraDoc-WPF" Version="6.2.4" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.11" />
+    <PackageReference Include="System.Threading" Version="4.3.0" />
   </ItemGroup>
 
 </Project>

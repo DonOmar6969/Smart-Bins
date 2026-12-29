@@ -81,14 +81,14 @@ namespace SmartBins.Vistas
             if (!pendientes.Any())
             {
                 TxtGuiaActualizacion.Text =
-                    "✓ Todos los componentes están actualizados. Regresando a Nuevo Ensamble…";
+                    "✓ Todos los componentes están actualizados. Regresando a Nuevo Modelo…";
                 PanelGuiaActualizacion.Background =
                     new System.Windows.Media.SolidColorBrush(
                         System.Windows.Media.Color.FromRgb(236, 253, 243));
                 LimpiarResaltadosActualizacion();
                 global::SmartBins.Servicios.DialogoSmart.Mostrar(
                     "Todos los componentes importados quedaron completamente actualizados.\n\n" +
-                    "Se regresará a Nuevo Ensamble con el avance conservado.",
+                    "Se regresará a Nuevo Modelo con el avance conservado.",
                     "Actualización completada",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -363,8 +363,7 @@ namespace SmartBins.Vistas
             {
                 try
                 {
-                    string escritorio = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-                    string carpetaDestino = Path.Combine(escritorio, "Smart_Bins_Imagenes", "Componentes");
+                    string carpetaDestino = Path.Combine(SmartBins.Datos.AlmacenamientoLocal.Imagenes, "Componentes");
                     Directory.CreateDirectory(carpetaDestino);
 
                     string extension = Path.GetExtension(dialog.FileName);

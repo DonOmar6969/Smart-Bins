@@ -1,5 +1,6 @@
 using SmartBins.Modelos.Produccion;
 using SmartBins.Servicios.Produccion;
+using System.ComponentModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,6 +16,7 @@ namespace SmartBins.Vistas
         private readonly CorridaProduccionEnMemoria corrida;
         private readonly IStationInputService entrada;
         private readonly DispatcherTimer temporizador;
+        private bool cierreAutorizadoPorSupervisor;
 
         public EstacionOperadorVentana(
             CorridaProduccionEnMemoria corrida,
@@ -36,14 +38,19 @@ namespace SmartBins.Vistas
                 Interval = TimeSpan.FromMilliseconds(100)
             };
             temporizador.Tick += Temporizador_Tick;
+            Closing += EstacionOperadorVentana_Closing;
 
             Closed += (_, _) =>
             {
                 // Detiene la actualización visual del cronómetro al cerrar la ventana.
                 temporizador.Stop();
+                LimpiarEntradaFisica();
 
                 // Retira el manejador del dispositivo de entrada para evitar referencias pendientes.
                 entrada.CompletarOperacionSolicitada -= Entrada_CompletarOperacionSolicitada;
+
+                if (entrada is IDisposable entradaDesechable)
+                    entradaDesechable.Dispose();
 
                 // Retira la ventana de las notificaciones de la corrida compartida.
                 corrida.EstadoCambiado -= Corrida_EstadoCambiado;
@@ -67,6 +74,7 @@ namespace SmartBins.Vistas
             // Detecta si la estación todavía no recibe esta unidad desde la estación anterior.
             if (corrida.Estado == EstadoEstacion.EsperandoTransferencia)
             {
+                LimpiarEntradaFisica();
                 // Sustituye los datos de operación por una pantalla informativa de espera.
                 MostrarEsperaTransferencia();
 
@@ -88,15 +96,72 @@ namespace SmartBins.Vistas
             TxtTiempoObjetivo.Text = FormatearSegundos((double)operacion.TiempoObjetivoSegundos);
             TxtTiempoTranscurrido.Text = "00:00.0";
             TxtDiferencia.Text = FormatearDiferencia(-(double)operacion.TiempoObjetivoSegundos);
-            TxtDiferencia.Foreground = Brushes.SeaGreen;
+            TxtDiferencia.Foreground = Tema("SuccessBrush");
 
             MostrarGaleriaImagenes(operacion);
             ActualizarProgreso();
 
+            if (!PrepararEntradaFisica(operacion))
+                return;
+
             BtnCompletar.IsEnabled = true;
             BtnCompletar.Content = "COMPLETAR OPERACIÓN   (F8)";
+            if (entrada is SmartBinsStationInputService entradaSmartBins &&
+                !entradaSmartBins.PermiteEntradaManual)
+            {
+                BtnCompletar.IsEnabled = false;
+                BtnCompletar.Content = "CONFIRMA EN SMART BIN";
+            }
             corrida.IniciarOperacion();
             temporizador.Start();
+        }
+
+        private bool PrepararEntradaFisica(OperacionPlanificada operacion)
+        {
+            if (entrada is not SmartBinsStationInputService entradaSmartBins)
+                return true;
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(operacion.NumeroParte))
+                    throw new InvalidOperationException("La operación no tiene número de parte para resolver su bin preparado.");
+
+                var asignacion = entradaSmartBins.ConfigurarBinEsperado(operacion.NumeroParte);
+                entradaSmartBins.EncenderLedBinEsperado();
+                TxtBin.Text = $"{asignacion.BinId} · {asignacion.IdDispositivo} / Slot {asignacion.Slot}";
+                TxtEstado.Text = $"Comando de LED enviado · {asignacion.IdDispositivo} / Slot {asignacion.Slot}";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LimpiarEntradaFisica();
+                temporizador.Stop();
+                TxtEstado.Text = "Operación bloqueada";
+                TxtInstruccion.Text =
+                    $"No se puede iniciar esta operación hasta preparar y conectar su bin. {ex.Message}";
+                BtnCompletar.IsEnabled = false;
+                BtnCompletar.Content = "BIN NO DISPONIBLE";
+                return false;
+            }
+        }
+
+        private void LimpiarEntradaFisica()
+        {
+            if (entrada is not SmartBinsStationInputService entradaSmartBins)
+                return;
+
+            try
+            {
+                entradaSmartBins.ApagarLedBinEsperado();
+            }
+            catch
+            {
+                // La ventana siempre libera su expectativa aunque el LED no responda.
+            }
+            finally
+            {
+                entradaSmartBins.LimpiarBinEsperado();
+            }
         }
 
         // Configura la interfaz mientras la estación anterior conserva la unidad requerida.
@@ -174,19 +239,68 @@ namespace SmartBins.Vistas
         }
 
         private void CompletarOperacion_Click(object sender, RoutedEventArgs e)
-            => entrada.SolicitarCompletarOperacion();
+        {
+            if (entrada is SmartBinsStationInputService entradaSmartBins &&
+                !entradaSmartBins.PermiteEntradaManual)
+            {
+                return;
+            }
+
+            entrada.SolicitarCompletarOperacion();
+        }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.F8)
             {
+                if (entrada is SmartBinsStationInputService entradaSmartBins &&
+                    !entradaSmartBins.PermiteEntradaManual)
+                {
+                    e.Handled = true;
+                    return;
+                }
+
                 entrada.SolicitarCompletarOperacion();
                 e.Handled = true;
             }
         }
 
+        /// <summary>
+        /// Permite al supervisor cerrar una estación serial antes de liberar el COM.
+        /// </summary>
+        public void CerrarPorLimpiezaSmartBins()
+        {
+            cierreAutorizadoPorSupervisor = true;
+            Close();
+        }
+
+        private void EstacionOperadorVentana_Closing(object? sender, CancelEventArgs e)
+        {
+            if (entrada is SmartBinsStationInputService &&
+                corrida.Estado != EstadoEstacion.Finalizada &&
+                !cierreAutorizadoPorSupervisor)
+            {
+                e.Cancel = true;
+                MessageBox.Show(
+                    "No cierre una estación durante una corrida serial activa. Finalice la corrida o vuelva al supervisor para cerrarla de forma segura.",
+                    "Corrida serial activa",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
+        }
+
         private void Entrada_CompletarOperacionSolicitada(object? sender, EventArgs e)
         {
+            if (!Dispatcher.CheckAccess())
+            {
+                Dispatcher.BeginInvoke(() => Entrada_CompletarOperacionSolicitada(sender, e));
+                return;
+            }
+
+            bool operacionActiva = corrida.Estado == EstadoEstacion.Trabajando;
+            if (operacionActiva)
+                LimpiarEntradaFisica();
+
             // Detiene el cronómetro antes de cambiar de operación o unidad.
             temporizador.Stop();
 
@@ -212,7 +326,7 @@ namespace SmartBins.Vistas
             double diferencia = transcurrido - (double)operacion.TiempoObjetivoSegundos;
             TxtTiempoTranscurrido.Text = FormatearSegundos(transcurrido);
             TxtDiferencia.Text = FormatearDiferencia(diferencia);
-            TxtDiferencia.Foreground = diferencia <= 0 ? Brushes.SeaGreen : Brushes.Firebrick;
+            TxtDiferencia.Foreground = Tema(diferencia <= 0 ? "SuccessBrush" : "DangerBrush");
         }
 
         private void ActualizarProgreso()
@@ -224,6 +338,7 @@ namespace SmartBins.Vistas
 
         private void MostrarCorridaFinalizada()
         {
+            LimpiarEntradaFisica();
             temporizador.Stop();
             ActualizarProgreso();
             BarraProgreso.Value = 100;
@@ -287,8 +402,8 @@ namespace SmartBins.Vistas
                 {
                     Margin = new Thickness(4),
                     Padding = new Thickness(5),
-                    Background = Brushes.White,
-                    BorderBrush = new SolidColorBrush(Color.FromRgb(228, 231, 236)),
+                    Background = Tema("InputBackgroundBrush"),
+                    BorderBrush = Tema("BorderBrush"),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(8)
                 };
@@ -310,7 +425,7 @@ namespace SmartBins.Vistas
                     Text = imagenesValidas[i].Etiqueta,
                     Margin = new Thickness(3, 3, 3, 1),
                     HorizontalAlignment = HorizontalAlignment.Center,
-                    Foreground = new SolidColorBrush(Color.FromRgb(88, 112, 134)),
+                    Foreground = Tema("TextMutedBrush"),
                     FontSize = 12,
                     FontWeight = FontWeights.SemiBold
                 };
@@ -351,6 +466,9 @@ namespace SmartBins.Vistas
                 return null;
             }
         }
+
+        // Toma los colores del tema (App.xaml) para no fijarlos en el código.
+        private Brush Tema(string clave) => (Brush)FindResource(clave);
 
         private static string ValorOAlternativa(string valor)
             => string.IsNullOrWhiteSpace(valor) ? "No especificado" : valor;

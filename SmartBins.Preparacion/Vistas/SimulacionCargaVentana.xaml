@@ -1,0 +1,26 @@
+<Window x:Class="SmartBins.Preparacion.Vistas.SimulacionCargaVentana"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Simulación de carga física" Width="1100" Height="800" MinWidth="800" MinHeight="600"
+        WindowStartupLocation="CenterOwner" Background="#0B1220" Foreground="White">
+    <Grid Margin="22">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Simulación de carga física" FontSize="24" FontWeight="Bold"/>
+            <TextBlock Text="Ensayo sin sensores: selecciona un material, escanea un bin y simula su colocación."
+                       Foreground="#FCD34D" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        </StackPanel>
+        <DockPanel Grid.Row="1" Margin="0,16,0,12">
+            <Button DockPanel.Dock="Right" Content="Cancelar escaneo" Click="CancelarPendiente_Click" Padding="12,6" Margin="8,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="Escanear bin" Click="Escanear_Click" Padding="12,6" Margin="8,0,0,0"/>
+            <TextBox x:Name="TxtBin" Height="38" VerticalContentAlignment="Center" KeyDown="Bin_KeyDown" ToolTip="Código del bin"/>
+        </DockPanel>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <ContentControl x:Name="ContenidoMesa" HorizontalAlignment="Left"/>
+        </ScrollViewer>
+        <DockPanel Grid.Row="3" Margin="0,12,0,0">
+            <Button DockPanel.Dock="Right" Content="Cerrar" Click="Cerrar_Click" Padding="18,7" Margin="12,0,0,0"/>
+            <TextBlock x:Name="TxtEstado" Foreground="#CBD5E1" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </DockPanel>
+    </Grid>
+</Window>

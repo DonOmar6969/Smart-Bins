@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="SmartBins.csproj" Id="5f98c937-aa7f-41ad-9b3b-4ae4290a84d6" />
   <Project Path="SmartBins.Core/SmartBins.Core.csproj" />
+  <Project Path="SmartBins.Core.Tests/SmartBins.Core.Tests.csproj" />
+  <Project Path="SmartBins.csproj" Id="5f98c937-aa7f-41ad-9b3b-4ae4290a84d6" />
   <Project Path="SmartBins.Preparacion/SmartBins.Preparacion.csproj" />
 </Solution>

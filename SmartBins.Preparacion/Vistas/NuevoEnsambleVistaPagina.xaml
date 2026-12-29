@@ -4,22 +4,28 @@
       xmlns:local="clr-namespace:SmartBins.Vistas"
       KeepAlive="True"
       Loaded="NuevoEnsambleVistaPagina_Loaded"
-      Title="Nuevo Ensamble">
+      Title="Nuevo Modelo"
+      Background="#0B1220">
 
     <Page.Resources>
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#0066CC"/>
-        <SolidColorBrush x:Key="AccentBrush"  Color="#2E7D32"/>
-        <SolidColorBrush x:Key="DangerBrush"  Color="#CC0000"/>
-        <SolidColorBrush x:Key="NeutralBrush" Color="#888888"/>
-        <SolidColorBrush x:Key="BgBrush"      Color="#F5F7FA"/>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#0369A1"/>
+        <SolidColorBrush x:Key="AccentBrush"  Color="#15803D"/>
+        <SolidColorBrush x:Key="DangerBrush"  Color="#BE123C"/>
+        <SolidColorBrush x:Key="NeutralBrush" Color="#334A67"/>
+        <SolidColorBrush x:Key="BgBrush"      Color="#0B1220"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#111C2E"/>
+        <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#15233A"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#2B3A55"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF"/>
         <local:RutaAImagenSinBloqueoConverter x:Key="RutaAImagenConverter"/>
 
-        <DropShadowEffect x:Key="ShadowSoft" BlurRadius="12" ShadowDepth="2" Opacity="0.13"/>
+        <DropShadowEffect x:Key="ShadowSoft" BlurRadius="18" ShadowDepth="5" Opacity="0.30" Color="#020617"/>
 
         <Style x:Key="SecuenciaTextoCentrado" TargetType="TextBlock">
             <Setter Property="TextAlignment" Value="Center"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
         </Style>
 
         <!-- BOTÓN -->
@@ -62,16 +68,18 @@
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Padding"  Value="8,0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="CaretBrush" Value="#7DD3FC"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
                         <Border x:Name="bd" CornerRadius="7" BorderThickness="1"
-                                BorderBrush="#D0D5DD" Background="White">
+                                BorderBrush="#2B3A55" Background="#0E1829">
                             <ScrollViewer x:Name="PART_ContentHost" Margin="2,0"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="bd" Property="BorderBrush"     Value="#0066CC"/>
+                                <Setter TargetName="bd" Property="BorderBrush"     Value="#38BDF8"/>
                                 <Setter TargetName="bd" Property="BorderThickness" Value="1.5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -80,10 +88,18 @@
             </Setter>
         </Style>
 
+        <Style x:Key="InputComboBoxStyle" TargetType="ComboBox"
+               BasedOn="{StaticResource ProfessionalComboBoxStyle}">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Background" Value="#0E1829"/>
+            <Setter Property="BorderBrush" Value="#2B3A55"/>
+        </Style>
+
         <!-- LISTBOX ITEM -->
         <Style TargetType="ListBoxItem">
             <Setter Property="Padding" Value="4"/>
             <Setter Property="Margin"  Value="2"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
@@ -94,11 +110,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#F3F7F4"/>
+                                <Setter TargetName="bd" Property="Background" Value="#1C2D46"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#E4EFE8"/>
-                                <Setter TargetName="bd" Property="BorderBrush" Value="#8CAF98"/>
+                                <Setter TargetName="bd" Property="Background" Value="#21496D"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#38BDF8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -117,232 +133,259 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- TÍTULO -->
-        <TextBlock Grid.Row="0"
-                   Text="Nuevo Ensamble"
-                   FontSize="24" FontWeight="Bold"
-                   Foreground="{StaticResource PrimaryBrush}"
-                   Margin="0,0,0,14"/>
-
-        <!-- HEADER DATOS DEL ENSAMBLE -->
-        <Border Grid.Row="1" Background="White" CornerRadius="10"
-                Padding="16,10" Margin="0,0,0,14"
-                Effect="{StaticResource ShadowSoft}">
+        <!-- ENCABEZADO -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
             <StackPanel>
-                <Border Background="#EEF4FF" BorderBrush="#B2CCFF"
-                        BorderThickness="1" CornerRadius="8"
-                        Padding="12,8" Margin="0,0,0,10">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="➜" FontSize="18" Foreground="#0066CC"
-                                   VerticalAlignment="Center" Margin="0,0,9,0"/>
-                        <TextBlock x:Name="TxtGuiaFlujo"
-                                   Text="Paso 1 de 7: escribe el nombre del ensamble."
-                                   Foreground="#1849A9" FontWeight="SemiBold"
-                                   VerticalAlignment="Center" TextWrapping="Wrap"/>
-                    </StackPanel>
-                </Border>
-            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Label Content="Nombre:" FontWeight="SemiBold" Foreground="#444"/>
-                <TextBox x:Name="TxtNombreEnsamble" Width="200" Margin="0,0,20,0"
-                         TextChanged="CampoFlujo_TextChanged"/>
+                <TextBlock Text="Nuevo Modelo" FontSize="26" FontWeight="Bold"
+                           Foreground="{StaticResource TextBrush}"/>
+                <TextBlock Text="Configura los datos y construye la secuencia de trabajo."
+                           Foreground="#FFFFFF" Opacity="0.72" FontSize="13" Margin="0,3,0,0"/>
+            </StackPanel>
+            <Border Grid.Column="1" Background="#102B40" BorderBrush="#1F516E"
+                    BorderThickness="1" CornerRadius="12" Padding="12,7"
+                    VerticalAlignment="Center">
+                <TextBlock Text="FLUJO GUIADO" Foreground="#FFFFFF" FontWeight="SemiBold"
+                           FontSize="11"/>
+            </Border>
+        </Grid>
 
-                <Label Content="Unidad de trabajo:" FontWeight="SemiBold" Foreground="#444"/>
-            <ComboBox x:Name="CmbUnidadTrabajo" Width="190" Margin="0,0,20,0"
-                      Style="{StaticResource ProfessionalComboBoxStyle}"
-                          Height="34" FontSize="13" VerticalContentAlignment="Center"
-                          SelectionChanged="CampoFlujo_SelectionChanged">
-                    <ComboBoxItem Content="Seleccionar" IsSelected="True" IsEnabled="False"/>
-                    <ComboBoxItem Content="Interunit"/>
-                    <ComboBoxItem Content="Commercial Vehicle"/>
-                    <ComboBoxItem Content="Embedded Power"/>
-                </ComboBox>
-
-                <Label Content="Operadores default:" FontWeight="SemiBold" Foreground="#444"/>
-                <Border x:Name="SelectorOperadores" Height="34" BorderBrush="#D0D5DD" BorderThickness="1"
-                        CornerRadius="7" Background="White">
+        <!-- DATOS DEL MODELO -->
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10"
+                Padding="16" Margin="0,0,0,14"
+                Effect="{StaticResource ShadowSoft}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Border Background="#102B40" BorderBrush="#1F516E"
+                        BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,14">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="36"/>
-                            <ColumnDefinition Width="42"/>
-                            <ColumnDefinition Width="36"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="−" FontSize="18" Margin="0"
-                                Background="#667085" ToolTip="Disminuir operadores"
-                                Click="DisminuirOperadores_Click"
-                                Height="Auto"
-                                Width="Auto"/>
-                        <TextBlock Grid.Column="1" x:Name="TxtOperadoresDefault"
-                                   Text="1" HorizontalAlignment="Center"
-                                   VerticalAlignment="Center" FontWeight="SemiBold"/>
-                        <Button Grid.Column="2" Content="+" FontSize="18" Margin="0"
-                                Background="{StaticResource PrimaryBrush}"
-                                ToolTip="Aumentar operadores"
-                                Height="Auto"
-                                Width="Auto"
-                                Click="AumentarOperadores_Click"/>
+                        <TextBlock Text="➜" FontSize="18" Foreground="#FFFFFF"
+                                   VerticalAlignment="Center" Margin="0,0,9,0"/>
+                        <TextBlock Grid.Column="1" x:Name="TxtGuiaFlujo"
+                                   Text="Paso 1 de 7: escribe el nombre del modelo."
+                                   Foreground="#FFFFFF" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" TextWrapping="Wrap"/>
                     </Grid>
                 </Border>
-            </WrapPanel>
-            </StackPanel>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.1*"/>
+                        <ColumnDefinition Width="1.1*"/>
+                        <ColumnDefinition Width="0.8*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,14,0">
+                        <TextBlock Text="Nombre del modelo" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtNombreEnsamble" TextChanged="CampoFlujo_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                        <TextBlock Text="Unidad de trabajo" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbUnidadTrabajo" Style="{StaticResource InputComboBoxStyle}"
+                                  Height="34" FontSize="13" VerticalContentAlignment="Center"
+                                  SelectionChanged="CampoFlujo_SelectionChanged">
+                            <ComboBoxItem Content="Seleccionar" IsSelected="True" IsEnabled="False"/>
+                            <ComboBoxItem Content="Interunit"/>
+                            <ComboBoxItem Content="Commercial Vehicle"/>
+                            <ComboBoxItem Content="Embedded Power"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Operadores predeterminados" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="0,0,0,5"/>
+                        <Border x:Name="SelectorOperadores" Height="34" Width="114" HorizontalAlignment="Left"
+                                BorderBrush="#2B3A55" BorderThickness="1" CornerRadius="7" Background="#0E1829">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="36"/>
+                                    <ColumnDefinition Width="42"/>
+                                    <ColumnDefinition Width="36"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Content="−" FontSize="18" Margin="0"
+                                        Background="#667085" ToolTip="Disminuir operadores"
+                                        Click="DisminuirOperadores_Click" Height="Auto" Width="Auto"/>
+                                <TextBlock Grid.Column="1" x:Name="TxtOperadoresDefault" Text="1"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                                <Button Grid.Column="2" Content="+" FontSize="18" Margin="0"
+                                        Background="{StaticResource PrimaryBrush}" ToolTip="Aumentar operadores"
+                                        Height="Auto" Width="Auto" Click="AumentarOperadores_Click"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Grid>
         </Border>
 
         <!-- MAIN -->
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="7*"/>
-                <ColumnDefinition Width="13*"/>
+                <ColumnDefinition Width="350" MinWidth="320"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- ── PANEL IZQUIERDO ── -->
-        <Border Grid.Column="0" Background="White" CornerRadius="12"
-                    Padding="14" Margin="0,0,10,0"
+            <!-- BÚSQUEDA Y CONFIGURACIÓN DEL PASO -->
+        <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12"
+                    Padding="14"
                     Effect="{StaticResource ShadowSoft}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Text="Componentes disponibles"
-                               FontSize="15" FontWeight="Bold"
-                               Foreground="#333" Margin="0,0,0,10"/>
+                    <StackPanel>
+                        <TextBlock Text="Componentes disponibles" FontSize="16" FontWeight="Bold"
+                                   Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock Text="Filtra una parte y agrega su paso a la secuencia."
+                                   Foreground="#FFFFFF" Opacity="0.66" FontSize="12" Margin="0,3,0,12"/>
+                    </StackPanel>
 
                     <!-- Filtros -->
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,6">
-                        <Label Content="Tipo:" Width="55"/>
-                    <ComboBox x:Name="CmbTipo" Width="160"
-                              Style="{StaticResource ProfessionalComboBoxStyle}"
-                                  Height="34" FontSize="13"
-                                  VerticalContentAlignment="Center"
+                    <Grid Grid.Row="1" Margin="0,0,0,10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Tipo de componente" Foreground="#FFFFFF" FontSize="12" Margin="0,0,0,4"/>
+                        <ComboBox Grid.Row="1" x:Name="CmbTipo" Style="{StaticResource InputComboBoxStyle}"
+                                  Height="34" FontSize="13" VerticalContentAlignment="Center"
                                   SelectionChanged="CmbTipo_SelectionChanged"/>
-                    </StackPanel>
-
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,8">
-                        <Label Content="Parte:" Width="55"/>
-                        <TextBox x:Name="TxtFiltroEspecificacion" Width="160"
+                        <TextBlock Grid.Row="2" Text="Número de parte o descripción" Foreground="#FFFFFF"
+                                   FontSize="12" Margin="0,9,0,4"/>
+                        <TextBox Grid.Row="3" x:Name="TxtFiltroEspecificacion"
                                  TextChanged="TxtFiltroEspecificacion_TextChanged"/>
-                    </StackPanel>
+                    </Grid>
 
                     <!-- Lista componentes -->
-                    <ListBox Grid.Row="3" x:Name="ListaComponentes"
-                             BorderBrush="#E0E0E0" BorderThickness="1"
-                             Padding="4" Background="#FAFBFF"
+                    <ListBox Grid.Row="2" x:Name="ListaComponentes"
+                             BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                             Padding="4" Background="#0E1829" Margin="0,0,0,12"
                              SelectionChanged="ListaComponentes_SelectionChanged">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Margin="2">
                                     <TextBlock Text="{Binding NumeroParte}"
-                                               FontSize="14" FontWeight="Bold" Foreground="#222"/>
+                                               FontSize="14" FontWeight="Bold" Foreground="#FFFFFF"/>
                                     <TextBlock Text="{Binding Descripcion}"
-                                               FontSize="12" Foreground="#777"/>
+                                               FontSize="12" Foreground="#FFFFFF"/>
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
 
-                    <!-- Inputs -->
-                    <Grid Grid.Row="4" Margin="0,0,0,8">
+                    <!-- Datos del paso seleccionado -->
+                    <Grid Grid.Row="3" Margin="0,0,0,12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition/>
-                            <ColumnDefinition/>
                             <ColumnDefinition/>
                             <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,4,0">
-                                <TextBlock Text="Seg." FontSize="12" Foreground="#666" Margin="0,0,0,2"/>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                <TextBox x:Name="TxtTiempo" Height="33" FontSize="14"
+                            <TextBlock Text="Segundos" FontSize="12" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtTiempo" Height="33" FontSize="14"
                                      IsEnabled="False" TextChanged="CampoFlujo_TextChanged"
                                      LostFocus="TxtTiempo_LostFocus"/>
-                            </Grid>
-                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                            <TextBlock Text="Estación" FontSize="12" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtEstacion" Height="33" FontSize="14"
+                                     TextChanged="CampoFlujo_TextChanged"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,8,4,0">
+                            <TextBlock Text="Referencia" FontSize="12" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtReferencia" Height="33" FontSize="14"
+                                     TextChanged="CampoFlujo_TextChanged"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="4,8,0,0">
+                            <TextBlock Text="Antes del paso" FontSize="12" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtOrdenPrecedente" Height="33" FontSize="14"/>
+                        </StackPanel>
+                    </Grid>
 
-                            <StackPanel Grid.Column="1" Margin="0,0,4,0">
-                                <TextBlock Text="Estación" FontSize="12" Foreground="#666" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtEstacion" Height="33" FontSize="14"
-                                         TextChanged="CampoFlujo_TextChanged"/>
-                            </StackPanel>
-
-                            <StackPanel Grid.Column="2" Margin="0,0,4,0">
-                                <TextBlock Text="Referencia" FontSize="12" Foreground="#666" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtReferencia" Height="33" FontSize="14"
-                                         TextChanged="CampoFlujo_TextChanged"/>
-                            </StackPanel>
-
-                            <StackPanel Grid.Column="3">
-                                <TextBlock Text="Antes #" FontSize="12" Foreground="#666" Margin="0,0,0,2"/>
-                                <TextBox x:Name="TxtOrdenPrecedente" Height="33" FontSize="14"/>
-                            </StackPanel>
-                        </Grid>
-
-                        <!-- Botones agregar/quitar -->
-                        <StackPanel Grid.Row="6" Orientation="Horizontal"
-                                HorizontalAlignment="Right" Margin="-11,0,0,0" Width="Auto">
-                            <Button x:Name="BtnAgregarPaso" Content="Agregar ▶" Width="100"
-                                Background="{StaticResource PrimaryBrush}"
-                                Click="AgregarComponenteSecuencia_Click"
-                                HorizontalAlignment="Right"/>
-                            <Button Content="◀ Quitar" Width="100"
+                    <Grid Grid.Row="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BtnEditarTiempo" Grid.Column="0" Content="Personalizar"
+                                Margin="0,0,4,0" Background="{StaticResource NeutralBrush}"
+                                ToolTip="Editar tiempo manualmente" Click="BtnEditarTiempo_Click"/>
+                        <Button x:Name="BtnAgregarPaso" Grid.Column="1" Content="Agregar ▶"
+                                Margin="2,0" Background="{StaticResource PrimaryBrush}"
+                                Click="AgregarComponenteSecuencia_Click"/>
+                        <Button Grid.Column="2" Content="◀ Quitar" Margin="4,0,0,0"
                                 Background="{StaticResource DangerBrush}"
-                                Click="QuitarComponenteSecuencia_Click"
-                                HorizontalAlignment="Right"/>
-
-                    </StackPanel>
-                    <StackPanel Grid.Row="6" Orientation="Horizontal"
-                                HorizontalAlignment="Left" Margin="-11,0,0,0" Width="Auto">
-                        <Button x:Name="BtnEditarTiempo"
-                                Content="Perzonalizar" Width="Auto" 
-                                Background="#888888"
-                                ToolTip="Editar tiempo manualmente"
-                                Click="BtnEditarTiempo_Click"
-                                />
-
-                    </StackPanel>
+                                Click="QuitarComponenteSecuencia_Click"/>
+                    </Grid>
                 </Grid>
             </Border>
 
-            <!-- ── PANEL DERECHO ── -->
-        <Border Grid.Column="1" Background="White" CornerRadius="12"
+            <!-- SECUENCIA Y EVIDENCIAS -->
+        <Border Grid.Column="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12"
                     Padding="14" Effect="{StaticResource ShadowSoft}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="2*"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*" MinHeight="160"/>
+                        <RowDefinition Height="*" MinHeight="170"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Text="Secuencia del ensamble"
-                               FontSize="15" FontWeight="Bold"
-                               Foreground="#333" Margin="0,0,0,10"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Secuencia del modelo" FontSize="16" FontWeight="Bold"
+                                       Foreground="{StaticResource TextBrush}"/>
+                            <TextBlock Text="Revisa el orden antes de guardar el modelo."
+                                       Foreground="#FFFFFF" Opacity="0.66" FontSize="12" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#15233A" BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1" CornerRadius="8" Padding="9,5" VerticalAlignment="Center">
+                            <TextBlock Text="ORDEN DE TRABAJO" FontSize="10" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                        </Border>
+                    </Grid>
 
                 <DataGrid Grid.Row="1" x:Name="GridSecuencia"
                           Style="{StaticResource ProfessionalDataGridStyle}"
                               AutoGenerateColumns="False" IsReadOnly="True"
-                              BorderBrush="#E0E0E0" GridLinesVisibility="Horizontal"
-                              HorizontalGridLinesBrush="#F0F0F0"
+                              Foreground="#FFFFFF" Background="{StaticResource SurfaceBrush}"
+                              BorderBrush="{StaticResource BorderBrush}" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#24344D"
                               RowHeight="NaN" MinRowHeight="38" FontSize="11.5"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
                               ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              AlternatingRowBackground="#FAFBFF"
+                              RowBackground="{StaticResource SurfaceBrush}"
+                              AlternatingRowBackground="#15233A"
                               SelectionChanged="GridSecuencia_SelectionChanged">
                         <DataGrid.ColumnHeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
                                 <Setter Property="Height" Value="40"/>
                                 <Setter Property="Padding" Value="6,0"/>
-                                <Setter Property="Background" Value="#F2F4F7"/>
-                                <Setter Property="Foreground" Value="#344054"/>
+                                <Setter Property="Background" Value="#1A2A43"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
                                 <Setter Property="FontWeight" Value="SemiBold"/>
-                                <Setter Property="BorderBrush" Value="#E4E7EC"/>
+                                <Setter Property="BorderBrush" Value="#30425F"/>
                                 <Setter Property="BorderThickness" Value="0,0,0,1"/>
                                 <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                 <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -366,6 +409,7 @@
                                         <Setter Property="TextAlignment" Value="Center"/>
                                         <Setter Property="HorizontalAlignment" Value="Stretch"/>
                                         <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Foreground" Value="#FFFFFF"/>
                                         <Setter Property="Margin" Value="0,6"/>
                                         <Setter Property="ToolTip" Value="{Binding NombreComponente}"/>
                                     </Style>
@@ -381,6 +425,7 @@
                                         <Setter Property="TextAlignment" Value="Center"/>
                                         <Setter Property="HorizontalAlignment" Value="Stretch"/>
                                         <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Foreground" Value="#FFFFFF"/>
                                         <Setter Property="Margin" Value="0,7"/>
                                         <Setter Property="LineHeight" Value="17"/>
                                         <Setter Property="ToolTip" Value="{Binding EspecificacionComponente}"/>
@@ -394,16 +439,24 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,6">
-                        <Button Content="⬆ Subir" Width="90" Background="{StaticResource NeutralBrush}"
-                                Click="SubirComponente_Click"/>
-                        <Button Content="⬇ Bajar" Width="90" Background="{StaticResource NeutralBrush}"
-                                Click="BajarComponente_Click"/>
-                    </StackPanel>
+                    <Grid Grid.Row="2" Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Selecciona un paso para cambiar su posición."
+                                   Foreground="#FFFFFF" Opacity="0.66" FontSize="12" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="⬆ Subir" Width="90" Background="{StaticResource NeutralBrush}"
+                                    Click="SubirComponente_Click"/>
+                            <Button Content="⬇ Bajar" Width="90" Background="{StaticResource NeutralBrush}"
+                                    Click="BajarComponente_Click"/>
+                        </StackPanel>
+                    </Grid>
 
                     <!-- Galería de imágenes -->
-                    <Border Grid.Row="3" BorderBrush="#E0E0E0" BorderThickness="1"
-                            CornerRadius="8" Background="#FAFBFF" Padding="8">
+                    <Border Grid.Row="3" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                            CornerRadius="8" Background="#0E1829" Padding="8">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -413,10 +466,10 @@
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                                 <TextBlock Text="Imágenes del paso"
                                            FontWeight="SemiBold" FontSize="13"
-                                           Foreground="#444" VerticalAlignment="Center"
+                                           Foreground="#FFFFFF" VerticalAlignment="Center"
                                            Margin="0,0,12,0"/>
                                 <Button Content="📷 Agregar" Width="100"
-                                        Background="#555555" Click="SeleccionarImagenPaso_Click"/>
+                                        Background="{StaticResource NeutralBrush}" Click="SeleccionarImagenPaso_Click"/>
                                 <Button Content="🗑 Eliminar" Width="100"
                                         Background="{StaticResource DangerBrush}"
                                         Click="EliminarImagenPaso_Click"/>
@@ -425,7 +478,7 @@
                             <TextBlock x:Name="TxtSinImagenPaso" Grid.Row="1"
                                        Text="Sin imágenes para este paso"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Foreground="#BBBBBB" FontSize="13"/>
+                                       Foreground="#FFFFFF" FontSize="13"/>
 
                             <ListBox x:Name="GaleriaImagenes" Grid.Row="1"
                                      Background="Transparent" BorderThickness="0"
@@ -439,8 +492,8 @@
                                 </ListBox.ItemsPanel>
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Border BorderBrush="#DDD" BorderThickness="1"
-                                                Margin="4" CornerRadius="5" Background="White">
+                                        <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                                Margin="4" CornerRadius="5" Background="#15233A">
                                             <Image Width="130" Height="95" Stretch="Uniform" Margin="4"
                                                    Source="{Binding Converter={StaticResource RutaAImagenConverter}}"/>
                                         </Border>
@@ -455,16 +508,16 @@
 
         <!-- BANNER ALERTA NO INVASIVA -->
         <Border x:Name="BannerAlerta" Grid.Row="3"
-                Background="#FFF3CD" BorderBrush="#FFCC00"
+                Background="#332914" BorderBrush="#796321"
                 BorderThickness="0,2,0,0" CornerRadius="0,0,8,8"
                 Padding="14,8" Margin="0,6,0,0" Visibility="Collapsed">
             <Grid>
                 <TextBlock x:Name="TxtBannerAlerta"
-                           VerticalAlignment="Center" Foreground="#856404"
+                           VerticalAlignment="Center" Foreground="#FFFFFF"
                            FontSize="12" TextWrapping="Wrap" Margin="0,0,32,0"/>
                 <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Center"
                         Width="26" Height="26" Background="Transparent"
-                        BorderThickness="0" Foreground="#856404"
+                        BorderThickness="0" Foreground="#FFFFFF"
                         Click="CerrarBanner_Click"/>
             </Grid>
         </Border>
@@ -475,7 +528,7 @@
                     Background="{StaticResource AccentBrush}"
                     HorizontalAlignment="Left" Width="160"
                     Click="SeleccionarExcel_Click"/>
-            <Button x:Name="BtnGuardarEnsamble" Content="💾 Guardar Ensamble"
+            <Button x:Name="BtnGuardarEnsamble" Content="💾 Guardar Modelo"
                     Background="{StaticResource PrimaryBrush}"
                     HorizontalAlignment="Right" Width="180"
                     Click="GuardarEnsamble_Click"/>

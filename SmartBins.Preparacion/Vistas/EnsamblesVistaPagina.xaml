@@ -1,26 +1,26 @@
 <Page x:Class="SmartBins.Vistas.EnsamblesVistaPagina"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Title="Ensambles"
-      Background="#F4F6F8"
+      Title="Modelos"
+      Background="#0B1220"
       FontFamily="Segoe UI">
 
     <Page.Resources>
-        <SolidColorBrush x:Key="Primary" Color="#0B67C2"/>
-        <SolidColorBrush x:Key="PrimaryHover" Color="#0959A9"/>
-        <SolidColorBrush x:Key="Danger" Color="#C62828"/>
-        <SolidColorBrush x:Key="DangerHover" Color="#A92020"/>
-        <SolidColorBrush x:Key="Border" Color="#D9DEE7"/>
-        <SolidColorBrush x:Key="TextMain" Color="#1D2939"/>
-        <SolidColorBrush x:Key="TextMuted" Color="#667085"/>
+        <SolidColorBrush x:Key="Primary" Color="#38BDF8"/>
+        <SolidColorBrush x:Key="PrimaryHover" Color="#7DD3FC"/>
+        <SolidColorBrush x:Key="Danger" Color="#FB7185"/>
+        <SolidColorBrush x:Key="DangerHover" Color="#FDA4AF"/>
+        <SolidColorBrush x:Key="Border" Color="#2B3A55"/>
+        <SolidColorBrush x:Key="TextMain" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#FFFFFF"/>
 
         <DropShadowEffect x:Key="CardShadow"
                           BlurRadius="14" ShadowDepth="2"
-                          Direction="270" Opacity="0.11"/>
+                          Direction="270" Opacity="0.32" Color="#020617"/>
 
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#E7EAF0"/>
+            <Setter Property="Background" Value="#111C2E"/>
+            <Setter Property="BorderBrush" Value="#2B3A55"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="18"/>
@@ -32,7 +32,7 @@
             <Setter Property="Padding" Value="12,0"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Background" Value="#0E1829"/>
             <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
             <Setter Property="BorderBrush" Value="{StaticResource Border}"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -62,7 +62,7 @@
             <Setter Property="Height" Value="38"/>
             <Setter Property="MinWidth" Value="100"/>
             <Setter Property="Padding" Value="16,0"/>
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="#062033"/>
             <Setter Property="Background" Value="{StaticResource Primary}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -137,11 +137,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ItemBorder" Property="Background" Value="#F3F7F4"/>
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#1C2D46"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="ItemBorder" Property="Background" Value="#E4EFE8"/>
-                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#8CAF98"/>
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#21496D"/>
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#38BDF8"/>
                                 <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -160,7 +160,7 @@
 
         <Grid Grid.Row="0">
             <StackPanel>
-                <TextBlock Text="Ensambles"
+                <TextBlock Text="Modelos"
                            FontSize="26" FontWeight="SemiBold"
                            Foreground="{StaticResource TextMain}"/>
                 <TextBlock Text="Consulta, revisa y administra las hojas de operación registradas."
@@ -168,18 +168,22 @@
                            Foreground="{StaticResource TextMuted}"/>
             </StackPanel>
 
-            <Border HorizontalAlignment="Right"
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Content="＋  Crear nuevo modelo" Style="{StaticResource ActionButton}"
+                    Margin="0,0,12,0" Click="CrearModelo_Click"/>
+            <Border
                     VerticalAlignment="Center"
                     Padding="13,7"
-                    Background="#EAF3FC"
-                    BorderBrush="#CFE2F6"
+                    Background="#102B40"
+                    BorderBrush="#1F516E"
                     BorderThickness="1"
                     CornerRadius="9">
-                <TextBlock Foreground="{StaticResource Primary}">
+                <TextBlock Foreground="#FFFFFF">
                     <Run Text="Registrados "/>
                     <Run x:Name="TxtTotalEnsambles" Text="0" FontWeight="Bold"/>
                 </TextBlock>
             </Border>
+            </StackPanel>
         </Grid>
 
         <Grid Grid.Row="2">
@@ -203,10 +207,10 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel>
-                        <TextBlock Text="Ensambles registrados"
+                        <TextBlock Text="Modelos registrados"
                                    FontSize="15" FontWeight="SemiBold"
                                    Foreground="{StaticResource TextMain}"/>
-                        <TextBlock Text="Selecciona uno para consultar su secuencia."
+                        <TextBlock Text="Selecciona un modelo para consultar su secuencia."
                                    Margin="0,3,0,0" FontSize="12"
                                    Foreground="{StaticResource TextMuted}"/>
                     </StackPanel>
@@ -233,8 +237,8 @@
                     </Grid>
 
                     <Border Grid.Row="4"
-                            Background="#FAFBFC"
-                            BorderBrush="#E4E7EC"
+                            Background="#15233A"
+                            BorderBrush="#2B3A55"
                             BorderThickness="1"
                             CornerRadius="9"
                             Padding="3">
@@ -250,14 +254,14 @@
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" Foreground="{StaticResource TextMain}"/>
                                             <TextBlock Text="{Binding UnidadTrabajo}" Margin="0,3,0,0"
-                                                       FontSize="11" Foreground="#667085"/>
+                                                       FontSize="11" Foreground="#FFFFFF"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" HorizontalAlignment="Right">
                                             <TextBlock Text="{Binding Estado}" HorizontalAlignment="Right"
-                                                       FontSize="11" FontWeight="SemiBold" Foreground="#2E7D32"/>
-                                            <TextBlock HorizontalAlignment="Right" FontSize="10" Foreground="#667085">
+                                                       FontSize="11" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                                            <TextBlock HorizontalAlignment="Right" FontSize="10" Foreground="#FFFFFF">
                                                 <Run Text="Rev. "/><Run Text="{Binding Revision}"/>
                                             </TextBlock>
                                         </StackPanel>
@@ -295,11 +299,11 @@
                     <Grid>
                         <StackPanel>
                             <TextBlock x:Name="TxtNombreEnsamble"
-                                       Text="Detalle del ensamble"
+                                       Text="Detalle del modelo"
                                        FontWeight="SemiBold" FontSize="18"
-                                       Foreground="{StaticResource Primary}"/>
+                                       Foreground="#FFFFFF"/>
                             <TextBlock x:Name="TxtTiempoTotal"
-                                       Text="Selecciona un ensamble para consultar sus datos."
+                                       Text="Selecciona un modelo para consultar sus datos."
                                        Margin="0,5,0,0"
                                        Foreground="{StaticResource TextMuted}"
                                        FontSize="12"/>
@@ -309,11 +313,13 @@
                     <Grid Grid.Row="2">
                         <DataGrid x:Name="GridSecuencia"
                                   Style="{StaticResource ProfessionalDataGridStyle}"
+                                  AutoGenerateColumns="False"
                                   IsReadOnly="True">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="#" Binding="{Binding OrdenSecuencia}" Width="45"/>
-                                <DataGridTextColumn Header="Est." Binding="{Binding EstacionAsignada}" Width="55"/>
-                                <DataGridTextColumn Header="Tipo" Binding="{Binding NombreComponente}" Width="135"/>
+                                <DataGridTextColumn Header="Paso" Binding="{Binding OrdenSecuencia}" Width="65"/>
+                                <DataGridTextColumn Header="Estación" Binding="{Binding EstacionAsignada}" Width="80"/>
+                                <DataGridTextColumn Header="Número de parte" Binding="{Binding NumeroParte}" Width="145"/>
+                                <DataGridTextColumn Header="Componente" Binding="{Binding NombreComponente}" Width="150"/>
                                 <DataGridTextColumn Header="Especificación" Binding="{Binding EspecificacionComponente}" Width="*"/>
                                 <DataGridTextColumn Header="Tiempo (seg)" Binding="{Binding TiempoEstimado}" Width="105"/>
                             </DataGrid.Columns>
@@ -325,15 +331,15 @@
                                     IsHitTestVisible="False">
                             <Border Width="64" Height="64"
                                     HorizontalAlignment="Center"
-                                    Background="#EAF3FC"
+                                     Background="#102B40"
                                     CornerRadius="32">
                                 <TextBlock Text="▤"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"
                                            FontSize="28"
-                                           Foreground="{StaticResource Primary}"/>
+                                        Foreground="#FFFFFF"/>
                             </Border>
-                            <TextBlock Text="Selecciona un ensamble"
+                            <TextBlock Text="Selecciona un modelo"
                                        Margin="0,14,0,0"
                                        HorizontalAlignment="Center"
                                        FontSize="15" FontWeight="SemiBold"

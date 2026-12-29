@@ -1,10 +1,14 @@
+using SmartBins.Core.Modelos.Comunicacion;
+using SmartBins.Core.Servicios.Comunicacion;
 using SmartBins.Datos;
 using SmartBins.Modelos;
 using SmartBins.Modelos.Produccion;
 using SmartBins.Servicios.Balanceo;
+using SmartBins.Servicios.Pantallas;
 using SmartBins.Servicios.Produccion;
 using SmartBins.Servicios.Reportes;
 using System.IO;
+using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -19,6 +23,12 @@ namespace SmartBins.Vistas
         private readonly IReporteLiberacionPdfService reportePdf =
             new ReporteLiberacionPdfService();
         private PlanBalanceo? planActual;
+        private IComunicacionSmartBinsService? comunicacionSmartBins;
+        private readonly List<SmartBinsStationInputService> entradasSmartBins = new();
+        private readonly List<EstacionOperadorVentana> ventanasSeriales = new();
+        private CorridaProduccionCompartida? corridaSerialActiva;
+        private bool liberandoRecursosSmartBins;
+        private bool errorComunicacionNotificado;
 
         private bool ValidarEnsambleSeleccionado(Ensamble ensamble)
         {
@@ -44,6 +54,7 @@ namespace SmartBins.Vistas
             TxtOperadores.Text = configuracion.OperadoresPredeterminados.ToString();
             TxtCantidadUnidades.Text = configuracion.UnidadesPruebaPredeterminadas.ToString();
             CmbEnsamble.ItemsSource = ensambleDatos.ObtenerTodos();
+            Unloaded += ProduccionSupervisorVistaPagina_Unloaded;
         }
 
         private void CmbEnsamble_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -189,15 +200,77 @@ namespace SmartBins.Vistas
                 return;
             }
 
+            ConfiguracionTransporteSmartBins configuracionTransporte = CargarConfiguracionTransporte();
+            bool usarSerial = configuracionTransporte.Modo == ModoTransporteSmartBins.Serial;
+            if (usarSerial && comunicacionSmartBins is not null)
+            {
+                Servicios.DialogoSmart.Mostrar(
+                    "Ya hay una corrida serial activa. Finalízala o cierre esta página antes de iniciar otra.",
+                    "Producción", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MapeoSmartBinsService? mapeo = null;
+            ProtocoloSmartBinsService? protocolo = null;
+
+            if (usarSerial)
+            {
+                try
+                {
+                    mapeo = CrearMapeoSmartBinsPersistido();
+                    ValidarPreparacionSerial(planActual, ensamble.Nombre, mapeo);
+
+                    comunicacionSmartBins = new ComunicacionSmartBinsFactory().Crear(configuracionTransporte);
+                    comunicacionSmartBins.Conectar();
+                    comunicacionSmartBins.ErrorComunicacion += ComunicacionSmartBins_ErrorComunicacion;
+                    protocolo = new ProtocoloSmartBinsService();
+                    errorComunicacionNotificado = false;
+                }
+                catch (Exception ex)
+                {
+                    LiberarRecursosSmartBins();
+                    Servicios.DialogoSmart.Mostrar(
+                        $"No se puede iniciar Producción en modo Serial. {ex.Message}",
+                        "Comunicación Smart Bins",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    return;
+                }
+            }
+
             // Crea un solo coordinador para que todas las estaciones compartan el avance de las unidades.
             var corridaCompartida = new CorridaProduccionCompartida(planActual, cantidad);
             corridaCompartida.CorridaFinalizada += CorridaCompartida_CorridaFinalizada;
+            if (usarSerial)
+                corridaSerialActiva = corridaCompartida;
+
+            // Reparte las estaciones entre los monitores conectados (Estación 1 = monitor de la izquierda).
+            IReadOnlyList<AreaPantalla> areasPantalla = DistribucionMonitoresService.CalcularAreas(
+                corridaCompartida.Estaciones.Count,
+                ExcluirMonitorPrincipal());
+            int indiceVentana = 0;
 
             // Recorre las sesiones que el coordinador creó en el orden de la línea.
             foreach (CorridaProduccionEnMemoria corrida in corridaCompartida.Estaciones)
             {
-                // Crea la entrada independiente que recibirá el botón o la tecla F8 de este operador.
-                var entrada = new WpfStationInputService();
+                IStationInputService entrada;
+                if (usarSerial)
+                {
+                    var entradaSmartBins = new SmartBinsStationInputService(
+                        comunicacionSmartBins!,
+                        protocolo!,
+                        mapeo!,
+                        corrida.NumeroEstacion,
+                        ensamble.Nombre,
+                        modoEstricto: true);
+                    entradasSmartBins.Add(entradaSmartBins);
+                    entrada = entradaSmartBins;
+                }
+                else
+                {
+                    // En simulación se mantiene exactamente el botón y la tecla F8.
+                    entrada = new WpfStationInputService();
+                }
 
                 // Construye una ventana conectada a la sesión compartida de esta estación.
                 var ventana = new EstacionOperadorVentana(corrida, entrada)
@@ -206,8 +279,147 @@ namespace SmartBins.Vistas
                     Owner = Window.GetWindow(this)
                 };
 
+                if (usarSerial)
+                    ventanasSeriales.Add(ventana);
+
+                // Ubica la ventana en su monitor antes de mostrarla.
+                if (indiceVentana < areasPantalla.Count)
+                    DistribucionMonitoresService.Colocar(ventana, areasPantalla[indiceVentana]);
+                indiceVentana++;
+
                 // Muestra la estación sin bloquear la apertura de las demás estaciones.
                 ventana.Show();
+            }
+        }
+
+        private static ConfiguracionTransporteSmartBins CargarConfiguracionTransporte() =>
+            ConfiguracionTransporteSmartBins.DesdeValores(
+                ConfigurationManager.AppSettings["SmartBins.Comunicacion.Modo"],
+                ConfigurationManager.AppSettings["SmartBins.Comunicacion.PuertoSerial"],
+                ConfigurationManager.AppSettings["SmartBins.Comunicacion.BaudRate"]);
+
+        // Opcional en App.config: <add key="SmartBins.Pantallas.ExcluirMonitorPrincipal" value="true"/>
+        // deja libre el monitor del supervisor cuando hay más de un monitor.
+        private static bool ExcluirMonitorPrincipal() =>
+            bool.TryParse(ConfigurationManager.AppSettings["SmartBins.Pantallas.ExcluirMonitorPrincipal"], out bool excluir)
+            && excluir;
+
+        private static MapeoSmartBinsService CrearMapeoSmartBinsPersistido()
+        {
+            string rutaAsignaciones = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "SmartBins",
+                "asignaciones-smart-bins.json");
+            return new MapeoSmartBinsService(new ArchivoAsignacionesSmartBins(rutaAsignaciones));
+        }
+
+        private static void ValidarPreparacionSerial(
+            PlanBalanceo plan,
+            string ensamble,
+            MapeoSmartBinsService mapeo)
+        {
+            foreach (EstacionBalanceada estacion in plan.Estaciones)
+            {
+                foreach (OperacionPlanificada operacion in estacion.Operaciones)
+                {
+                    if (string.IsNullOrWhiteSpace(operacion.NumeroParte))
+                    {
+                        throw new InvalidOperationException(
+                            $"La estación {estacion.Numero} contiene una operación sin número de parte. " +
+                            "Producción Serial requiere una asignación preparada por operación.");
+                    }
+
+                    AsignacionSmartBin? asignacion = mapeo.ObtenerAsignacionPreparada(
+                        operacion.NumeroParte,
+                        estacion.Numero,
+                        ensamble);
+                    if (asignacion is null)
+                    {
+                        throw new InvalidOperationException(
+                            $"Falta un bin preparado para la parte {operacion.NumeroParte}, " +
+                            $"estación {estacion.Numero}, ensamble {ensamble}.");
+                    }
+                }
+            }
+        }
+
+        private void ComunicacionSmartBins_ErrorComunicacion(Exception error)
+        {
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (errorComunicacionNotificado)
+                    return;
+
+                errorComunicacionNotificado = true;
+                TxtResumenBalance.Text =
+                    $"COMUNICACIÓN SERIAL INTERRUMPIDA\n{error.Message}\n" +
+                    "Finalice la corrida de forma segura y revise la conexión con la Raspberry Pi.";
+                Servicios.DialogoSmart.Mostrar(
+                    TxtResumenBalance.Text,
+                    "Comunicación Smart Bins",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            });
+        }
+
+        private void ProduccionSupervisorVistaPagina_Unloaded(object sender, RoutedEventArgs e) =>
+            LiberarRecursosSmartBins(cerrarVentanasSeriales: true);
+
+        private void LiberarRecursosSmartBins(bool cerrarVentanasSeriales = false)
+        {
+            if (liberandoRecursosSmartBins)
+                return;
+
+            liberandoRecursosSmartBins = true;
+            try
+            {
+                if (cerrarVentanasSeriales)
+                {
+                    foreach (EstacionOperadorVentana ventana in ventanasSeriales.ToArray())
+                    {
+                        try
+                        {
+                            ventana.CerrarPorLimpiezaSmartBins();
+                        }
+                        catch
+                        {
+                            // La limpieza continúa para no conservar el COM ocupado.
+                        }
+                    }
+                }
+
+                foreach (SmartBinsStationInputService entrada in entradasSmartBins)
+                {
+                    try
+                    {
+                        entrada.ApagarLedBinEsperado();
+                    }
+                    catch
+                    {
+                        // La limpieza no debe dejar el COM tomado si un LED no responde.
+                    }
+
+                    entrada.LimpiarBinEsperado();
+                    entrada.Dispose();
+                }
+
+                entradasSmartBins.Clear();
+                ventanasSeriales.Clear();
+
+                if (corridaSerialActiva is not null)
+                    corridaSerialActiva.CorridaFinalizada -= CorridaCompartida_CorridaFinalizada;
+                corridaSerialActiva = null;
+
+                if (comunicacionSmartBins is not null)
+                {
+                    comunicacionSmartBins.ErrorComunicacion -= ComunicacionSmartBins_ErrorComunicacion;
+                    comunicacionSmartBins.Dispose();
+                    comunicacionSmartBins = null;
+                }
+            }
+            finally
+            {
+                liberandoRecursosSmartBins = false;
             }
         }
 
@@ -231,6 +443,7 @@ namespace SmartBins.Vistas
                     estaciones;
 
                 TxtResumenBalance.Text = resumen;
+                LiberarRecursosSmartBins();
                 Servicios.DialogoSmart.Mostrar(
                     resumen,
                     "Resultados de la corrida",
